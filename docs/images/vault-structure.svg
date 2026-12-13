@@ -1,196 +1,231 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="1120" height="700" role="img" aria-labelledby="title desc">
   <title id="title">AI Foundation — Vault Structure</title>
-  <desc id="desc">Plain-text workspace organized by boot gates, rule layers, roles, five memory layers, and optional extras.</desc>
-
+  <desc id="desc">Wiregraph of the AI Foundation vault: boot gates, rules, roles, five memory layers, and optional extras.</desc>
   <defs>
-    <style>
-      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
-      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
-      .subtitle { font-size: 13px; fill: #94a3b8; }
-      .zone-label { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; }
-      .card-title { font-size: 13.5px; font-weight: 700; }
-      .body { font-size: 11.5px; fill: #cbd5e1; }
-      .muted { font-size: 11px; fill: #94a3b8; }
-      .badge { font-size: 10.5px; font-weight: 600; }
-    </style>
-
-    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
-    </marker>
-    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" />
-    </marker>
-    <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#60a5fa" />
-    </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#14b8a6" />
-    </marker>
+    <style>.s{font-family:'DejaVu Sans', 'Liberation Sans', sans-serif}.m{font-family:'DejaVu Sans Mono', 'Liberation Mono', monospace}.sk{fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+    <pattern id="bp-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.15" fill="#e6e0d4"/>
+    </pattern>
   </defs>
-
-  <!-- Outer Dark-Slate Card -->
-  <rect x="2" y="2" width="1116" height="676" rx="18" fill="#0b1220" stroke="#1e293b" stroke-width="1.5" />
-
-  <!-- Header -->
-  <text x="28" y="42" class="sans title">AI Foundation — Vault Structure</text>
-  <text x="28" y="64" class="sans subtitle">Plain-text workspace organized by boot gates, rule layers, roles, and memory lifetime</text>
-
-  <rect x="896" y="26" width="196" height="28" rx="14" fill="#111a2e" stroke="#334155" stroke-width="1" />
-  <text x="994" y="44" text-anchor="middle" class="mono badge" fill="#cbd5e1">&lt;your vault&gt;/ · plain text</text>
-
-  <!-- ==================== ZONE 1: LEFT COLUMN — ENTRY & INDEXES ==================== -->
-  <rect x="28" y="88" width="320" height="456" rx="12" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" />
-  <text x="44" y="112" class="sans zone-label" fill="#38bdf8">1. ENTRY &amp; INDEXES</text>
-
-  <!-- Card: anchors/ -->
-  <rect x="44" y="126" width="288" height="122" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
-  <text x="60" y="150" class="mono card-title" fill="#7dd3fc">anchors/</text>
-  <rect x="256" y="135" width="60" height="20" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1" />
-  <text x="286" y="149" text-anchor="middle" class="sans badge" fill="#7dd3fc">BOOT</text>
-  <text x="60" y="175" class="mono body" fill="#e2e8f0">CLAUDE.md · AGENTS.md · GEMINI.md</text>
-  <text x="60" y="198" class="sans body">Runtime pointers loaded at session start</text>
-  <text x="60" y="218" class="sans muted">Directs the agent straight to primer.md</text>
-
-  <!-- Arrow anchors -> primer -->
-  <line x1="188" y1="248" x2="188" y2="265" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
-
-  <!-- Card: primer.md -->
-  <rect x="44" y="268" width="288" height="122" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
-  <text x="60" y="292" class="mono card-title" fill="#7dd3fc">primer.md</text>
-  <rect x="220" y="277" width="96" height="20" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1" />
-  <text x="268" y="291" text-anchor="middle" class="sans badge" fill="#7dd3fc">SESSION GATE</text>
-  <text x="60" y="317" class="sans body">Boot gate &amp; vault orientation map</text>
-  <text x="60" y="339" class="sans body">• Check working/HALT before acting</text>
-  <text x="60" y="359" class="sans body">• Verify active role &amp; mutex lock</text>
-
-  <!-- Arrow primer -> MEMORY.md -->
-  <line x1="188" y1="390" x2="188" y2="407" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
-
-  <!-- Card: MEMORY.md & topics/index.md -->
-  <rect x="44" y="410" width="288" height="118" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
-  <text x="60" y="434" class="mono card-title" fill="#7dd3fc">MEMORY.md &amp; topics/index.md</text>
-  <text x="60" y="459" class="sans body">Master memory &amp; topic indexes</text>
-  <text x="60" y="480" class="sans body">• Wiki-style [[links]] across layers</text>
-  <text x="60" y="501" class="sans muted">• MEMORY.md &lt; 200 lines; topics/ by tag</text>
-
-  <!-- Connector from Zone 1 primer.md to Zone 2 Governance -->
-  <path d="M 332 329 L 356 329 L 356 176 L 366 176" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-violet)" />
-
-  <!-- ==================== ZONE 2: TOP RIGHT — GOVERNANCE, ROLES & SKELETONS ==================== -->
-  <rect x="368" y="88" width="724" height="156" rx="12" fill="#111a2e" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5" />
-  <text x="384" y="112" class="sans zone-label" fill="#c4b5fd">2. GOVERNANCE, ROLES &amp; SKELETONS</text>
-
-  <!-- Card: rules/INDEX.md -->
-  <rect x="384" y="124" width="248" height="106" rx="9" fill="#17233b" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.2" />
-  <text x="398" y="147" class="mono card-title" fill="#c4b5fd">rules/INDEX.md</text>
-  <text x="398" y="168" class="sans body"><tspan font-weight="700" fill="#e2e8f0">Layer 0:</tspan> hard rules (always active)</text>
-  <text x="398" y="187" class="sans body"><tspan font-weight="700" fill="#e2e8f0">Layer 1:</tspan> <tspan class="mono muted">00-safety.md ...</tspan></text>
-  <text x="454" y="206" class="mono muted">09-coding-standards.md</text>
-
-  <!-- Card: agents/<role>/agent.md -->
-  <rect x="644" y="124" width="234" height="106" rx="9" fill="#17233b" stroke="#f472b6" stroke-opacity="0.5" stroke-width="1.2" />
-  <text x="658" y="147" class="mono card-title" fill="#f9a8d4">agents/&lt;role&gt;/agent.md</text>
-  <text x="658" y="169" class="sans body"><tspan font-weight="700" fill="#e2e8f0">Core:</tspan> orchestrator, developer</text>
-  <text x="658" y="189" class="sans body"><tspan font-weight="700" fill="#e2e8f0">Optional:</tspan> operator, watcher,</text>
-  <text x="658" y="209" class="sans body">librarian</text>
-
-  <!-- Card: templates/ -->
-  <rect x="890" y="124" width="186" height="106" rx="9" fill="#17233b" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.2" />
-  <text x="904" y="147" class="mono card-title" fill="#c4b5fd">templates/</text>
-  <text x="904" y="169" class="sans body">Skeletons for new files:</text>
-  <text x="904" y="189" class="sans body">memory, inbox/outbox,</text>
-  <text x="904" y="209" class="sans body">audit YAML, loop tasks</text>
-
-  <!-- ==================== ZONE 3: FIVE MEMORY LAYERS ==================== -->
-  <rect x="368" y="260" width="724" height="284" rx="12" fill="#111a2e" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1.5" />
-  <text x="384" y="284" class="sans zone-label" fill="#93c5fd">3. FIVE MEMORY LAYERS</text>
-  <text x="1076" y="284" text-anchor="end" class="sans muted">Promotion: working/ → episodic/ → semantic/   ·   All writes → audit/</text>
-
-  <!-- Row 1: working/, episodic/, semantic/ -->
-  <!-- working/ (Amber #f59e0b) -->
-  <rect x="384" y="298" width="214" height="106" rx="9" fill="#17233b" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.3" />
-  <text x="398" y="321" class="mono card-title" fill="#fbbf24">working/</text>
-  <rect x="498" y="306" width="88" height="20" rx="10" fill="#451a03" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1" />
-  <text x="542" y="320" text-anchor="middle" class="sans badge" fill="#fcd34d">current round</text>
-  <text x="398" y="346" class="sans body">current.md, role inboxes</text>
-  <text x="398" y="365" class="sans body">&amp; outboxes, handoffs, loops</text>
-  <text x="398" y="388" class="mono muted">HALT flag · active state</text>
-
-  <!-- Flow arrow working -> episodic -->
-  <line x1="598" y1="351" x2="620" y2="351" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-flow)" />
-
-  <!-- episodic/ (Blue #3b82f6) -->
-  <rect x="623" y="298" width="214" height="106" rx="9" fill="#17233b" stroke="#3b82f6" stroke-opacity="0.7" stroke-width="1.3" />
-  <text x="637" y="321" class="mono card-title" fill="#60a5fa">episodic/</text>
-  <rect x="727" y="306" width="98" height="20" rx="10" fill="#172554" stroke="#3b82f6" stroke-opacity="0.6" stroke-width="1" />
-  <text x="776" y="320" text-anchor="middle" class="sans badge" fill="#93c5fd">7d → 30d → 180d</text>
-  <text x="637" y="346" class="sans body">Events, decisions-in-time,</text>
-  <text x="637" y="365" class="sans body">daily &amp; weekly summaries</text>
-  <text x="637" y="388" class="mono muted">Compacts &amp; distills by age</text>
-
-  <!-- Flow arrow episodic -> semantic -->
-  <line x1="837" y1="351" x2="859" y2="351" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-flow)" />
-
-  <!-- semantic/ (Emerald #10b981) -->
-  <rect x="862" y="298" width="214" height="106" rx="9" fill="#17233b" stroke="#10b981" stroke-opacity="0.7" stroke-width="1.3" />
-  <text x="876" y="321" class="mono card-title" fill="#34d399">semantic/</text>
-  <rect x="986" y="306" width="78" height="20" rx="10" fill="#022c22" stroke="#10b981" stroke-opacity="0.6" stroke-width="1" />
-  <text x="1025" y="320" text-anchor="middle" class="sans badge" fill="#6ee7b7">permanent</text>
-  <text x="876" y="346" class="sans body">Lasting facts, projects/</text>
-  <text x="876" y="365" class="sans body">cards, decisions.md</text>
-  <text x="876" y="388" class="mono muted">decay_after: never</text>
-
-  <!-- Dotted write-audit bus from Row 1 layers -> audit/ -->
-  <line x1="491" y1="404" x2="491" y2="416" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" />
-  <line x1="730" y1="404" x2="730" y2="416" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" />
-  <line x1="969" y1="404" x2="969" y2="416" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" />
-  <line x1="491" y1="416" x2="969" y2="416" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" />
-  <line x1="909" y1="416" x2="909" y2="426" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrow-teal)" />
-
-  <!-- Row 2: procedural/ and audit/ -->
-  <!-- procedural/ (Violet #8b5cf6) -->
-  <rect x="384" y="428" width="330" height="102" rx="9" fill="#17233b" stroke="#8b5cf6" stroke-opacity="0.7" stroke-width="1.3" />
-  <text x="398" y="451" class="mono card-title" fill="#c4b5fd">procedural/</text>
-  <rect x="622" y="436" width="78" height="20" rx="10" fill="#2e1065" stroke="#8b5cf6" stroke-opacity="0.6" stroke-width="1" />
-  <text x="661" y="450" text-anchor="middle" class="sans badge" fill="#ddd6fe">permanent</text>
-  <text x="398" y="476" class="sans body">Repeatable workflows, methods, how-to docs</text>
-  <text x="398" y="497" class="sans muted">Verified checklists and steps for recurring tasks</text>
-
-  <!-- Dotted write-audit arrow from procedural/ -> audit/ -->
-  <line x1="714" y1="479" x2="739" y2="479" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrow-teal)" />
-
-  <!-- audit/ (Teal #14b8a6) -->
-  <rect x="742" y="428" width="334" height="102" rx="9" fill="#17233b" stroke="#14b8a6" stroke-opacity="0.75" stroke-width="1.4" />
-  <text x="756" y="451" class="mono card-title" fill="#2dd4bf">audit/</text>
-  <rect x="974" y="436" width="88" height="20" rx="10" fill="#042f2e" stroke="#14b8a6" stroke-opacity="0.65" stroke-width="1" />
-  <text x="1018" y="450" text-anchor="middle" class="sans badge" fill="#5eead4">append-only</text>
-  <text x="756" y="476" class="mono body" fill="#e2e8f0">YYYY-MM-DD.yaml</text>
-  <text x="756" y="497" class="sans body">Timestamped record of every memory write &amp; takeover</text>
-
-  <!-- ==================== ZONE 4: BOTTOM BANNER — OPTIONAL extras/ ==================== -->
-  <rect x="28" y="560" width="1064" height="96" rx="12" fill="#0f172a" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4" />
-  <text x="44" y="582" class="sans zone-label" fill="#94a3b8">4. OPTIONAL extras/ (OUTSIDE VAULT, OPT-IN)</text>
-  <text x="1076" y="582" text-anchor="end" class="sans muted">Deterministic helpers &amp; hooks · Not required for pure-instruction use</text>
-
-  <!-- 5 inline chips -->
-  <rect x="44" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
-  <text x="56" y="614" class="mono badge" fill="#e2e8f0">scripts/audit_append.py</text>
-  <text x="56" y="632" class="sans muted">Locked YAML + system clock</text>
-
-  <rect x="253" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
-  <text x="265" y="614" class="mono badge" fill="#e2e8f0">scripts/build_indexes.py</text>
-  <text x="265" y="632" class="sans muted">Frontmatter → indexes</text>
-
-  <rect x="462" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
-  <text x="474" y="614" class="mono badge" fill="#e2e8f0">scripts/vault_check.py</text>
-  <text x="474" y="632" class="sans muted">Links + git shrink check</text>
-
-  <rect x="671" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
-  <text x="683" y="614" class="mono badge" fill="#e2e8f0">search/vault_search.py</text>
-  <text x="683" y="632" class="sans muted">BM25 + optional bge-m3</text>
-
-  <rect x="880" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
-  <text x="892" y="614" class="mono badge" fill="#e2e8f0">hooks/</text>
-  <text x="892" y="632" class="sans muted">Re-inject Layer 0 + HALT guard</text>
+  <g id="layer-bg">
+  <rect x="0" y="0" width="1120" height="700" fill="#faf7f2"/>
+  <rect x="14" y="14" width="1092" height="672" fill="url(#bp-dots)"/>
+  <path class="sk" d="M 10.8 14.4 Q 559.1 13.7 1107.3 14.1 M 1106.2 12.3 Q 1106.9 349.9 1106.4 687.5 M 1106.6 686 Q 557.9 686.2 9.2 686.1 M 13.8 687.1 Q 14.4 349.3 14.3 11.5" stroke="#1c1917" stroke-width="1.5"/>
+  </g>
+  <g id="layer-wires">
+  <path class="sk" d="M 178 234 Q 178.4 251 178 268" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 173.7 260.5 Q 175.8 264.3 178 268 M 182.3 260.5 Q 180.1 264.2 178 268" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 178 380 Q 178.1 397 178 414" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 174.3 406.2 Q 176.2 410.1 178 414 M 182.2 406.8 Q 180 410.4 178 414" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 318 322 Q 331 322.3 344 322 Q 344.8 250 344 178 Q 359 178.4 374 178" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path class="sk" d="M 366.2 181.6 Q 370.1 179.8 374 178 M 366.6 174.4 Q 370.3 176.2 374 178" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 618 180 Q 632 180.3 646 180" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 638.2 183.8 Q 642.1 181.9 646 180 M 638.8 176.4 Q 642.4 178.1 646 180" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 886 180 Q 899 180.3 912 180" stroke="#57534e" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path class="sk" d="M 904.7 183.9 Q 908.3 182 912 180 M 904.5 176 Q 908.2 178 912 180" stroke="#57534e" stroke-width="1.7"/>
+  <path class="sk" d="M 572 355 Q 598 355.7 624 355" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 616.5 358.6 Q 620.3 356.8 624 355 M 616.7 351.1 Q 620.3 353.1 624 355" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 834 355 Q 860 355.8 886 355" stroke="#15803d" stroke-width="1.7"/>
+  <path class="sk" d="M 878.5 358.7 Q 882.2 356.8 886 355 M 878.6 351 Q 882.3 353 886 355" stroke="#15803d" stroke-width="1.7"/>
+  <path class="sk" d="M 473 408 Q 473.3 416 473 424" stroke="#57534e" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 475.9 408 C 475.9 408.8, 475.1 410, 474.4 410.5 C 473.7 410.9, 472.3 410.9, 471.5 410.5 C 470.8 410.1, 470.2 408.8, 470.2 408 C 470.2 407.2, 470.9 405.9, 471.6 405.5 C 472.3 405.1, 473.7 405.2, 474.4 405.6 C 475.1 406, 475.8 407.2, 475.9 408 Z" fill="#57534e"/>
+  <path class="sk" d="M 475.7 408 C 475.7 408.9, 475.3 410.3, 474.6 410.7 C 473.9 411.2, 472.1 411.2, 471.4 410.7 C 470.7 410.3, 470.5 408.9, 470.5 408 C 470.5 407.1, 470.9 405.9, 471.6 405.5 C 472.2 405.1, 473.8 405, 474.5 405.5 C 475.1 405.9, 475.6 407.1, 475.7 408 Z" stroke="#57534e" stroke-width="1"/>
+  <path class="sk" d="M 729 408 Q 728.9 416 729 424" stroke="#57534e" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 731.8 408 C 731.8 408.8, 731.1 410.1, 730.4 410.5 C 729.8 410.9, 728.3 410.8, 727.6 410.4 C 726.9 409.9, 726.3 408.8, 726.3 408 C 726.3 407.2, 726.9 405.9, 727.6 405.5 C 728.2 405.1, 729.6 405.3, 730.3 405.7 C 731 406.1, 731.8 407.2, 731.8 408 Z" fill="#57534e"/>
+  <path class="sk" d="M 731.7 408 C 731.7 408.8, 731.1 410, 730.4 410.5 C 729.7 410.9, 728.2 410.9, 727.5 410.5 C 726.9 410.1, 726.4 408.8, 726.4 408 C 726.4 407.2, 726.9 405.9, 727.6 405.5 C 728.2 405.1, 729.8 405.1, 730.5 405.5 C 731.1 405.9, 731.7 407.2, 731.7 408 Z" stroke="#57534e" stroke-width="1"/>
+  <path class="sk" d="M 986 408 Q 985.8 416 986 424" stroke="#57534e" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 988.9 408 C 988.9 408.8, 988.1 410, 987.4 410.4 C 986.7 410.8, 985.2 410.9, 984.6 410.5 C 983.9 410.1, 983.2 408.8, 983.2 408 C 983.2 407.2, 983.9 405.9, 984.6 405.5 C 985.3 405.1, 986.7 405.2, 987.4 405.6 C 988.1 406, 988.9 407.2, 988.9 408 Z" fill="#57534e"/>
+  <path class="sk" d="M 988.9 408 C 988.9 408.9, 988.2 410.2, 987.5 410.6 C 986.8 410.9, 985.5 410.6, 984.8 410.2 C 984 409.7, 983 408.7, 983 408 C 983 407.3, 984 406.3, 984.7 405.8 C 985.5 405.4, 986.8 405, 987.5 405.4 C 988.2 405.8, 988.9 407.1, 988.9 408 Z" stroke="#57534e" stroke-width="1"/>
+  <path class="sk" d="M 473 424 Q 729.5 423.4 986 424" stroke="#57534e" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path class="sk" d="M 915 424 Q 915.1 433 915 442" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 917.8 424 C 917.8 424.8, 917.1 426, 916.4 426.4 C 915.7 426.8, 914.3 426.9, 913.6 426.5 C 912.9 426.1, 912.2 424.8, 912.2 424 C 912.2 423.2, 912.9 421.9, 913.6 421.5 C 914.3 421.1, 915.7 421.2, 916.4 421.6 C 917.1 422, 917.8 423.2, 917.8 424 Z" fill="#1d4ed8"/>
+  <path class="sk" d="M 917.8 424 C 917.8 424.8, 917.1 426.1, 916.4 426.5 C 915.7 426.9, 914.4 426.7, 913.7 426.3 C 912.9 425.9, 912 424.8, 912 424 C 912 423.2, 912.8 421.9, 913.6 421.5 C 914.3 421.1, 915.7 421.1, 916.4 421.5 C 917.1 422, 917.8 423.2, 917.8 424 Z" stroke="#1d4ed8" stroke-width="1"/>
+  <path class="sk" d="M 911.2 434.2 Q 913.1 438.1 915 442 M 919.2 434.6 Q 917.1 438.3 915 442" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 700 492 Q 727 491.3 754 492" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path class="sk" d="M 746.4 495.6 Q 750.2 493.8 754 492 M 746.5 488.3 Q 750.3 490.2 754 492" stroke="#1d4ed8" stroke-width="1.7"/>
+  </g>
+  <g id="layer-nodes">
+  <path class="sk" d="M 32 53.4 Q 132.8 52.7 233.5 52.8 T 435 52.9" stroke="#1d4ed8" stroke-width="2.1"/>
+  <path class="sk" d="M 34 55.1 Q 233.5 55.1 433 54.5" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path d="M 895.2 30 Q 995.6 29.9 1096 30 Q 1096 45 1096 60 Q 995.6 60.3 895.2 60 Q 894.8 45 895.2 30 Z" fill="#e6e0d4"/>
+  <path d="M 891.2 26 Q 991.6 26.3 1092 26 Q 1092.3 41 1092 56 Q 991.6 55.9 891.2 56 Q 891 41 891.2 26 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 890.5 25.7 Q 991.7 25.7 1092.9 26.2 M 1092 24.3 Q 1091.7 41.1 1091.8 57.9 M 1093.7 55.6 Q 992.3 55.2 890.8 56.4 M 891.4 58.8 Q 891 42.3 891.5 25.7" stroke="#57534e" stroke-width="1.3"/>
+  <path class="sk" d="M 891.2 26.7 Q 992.2 26 1093.1 26.7 M 1091.7 23.8 Q 1092.1 40.7 1092.1 57.7 M 1092.9 55.3 Q 992.1 56 891.4 55.6 M 891.9 56 Q 891.6 40.4 890.5 24.8" stroke="#57534e" stroke-width="0.7"/>
+  <path class="sk" d="M 36 112 Q 67.2 112.8 98.5 113 T 161 112.5" stroke="#1d4ed8" stroke-width="1.5"/>
+  <path class="sk" d="M 38 114.8 Q 98.5 114.9 159 114.2" stroke="#1d4ed8" stroke-width="0.8"/>
+  <path d="M 42 143 Q 43.9 136.5 46 130 Q 88 130.2 130 130 Q 135 136.5 140 143 Q 231 143 322 143 Q 322.2 190.5 322 238 Q 182 237.4 42 238 Q 41.7 190.5 42 143 Z" fill="#e6e0d4"/>
+  <path d="M 38 139 Q 40 132.5 42 126 Q 84 126.5 126 126 Q 131 132.5 136 139 Q 227 138.5 318 139 Q 318.3 186.5 318 234 Q 178 234.5 38 234 Q 37.6 186.5 38 139 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 37.7 138.9 Q 39.9 132.4 41.9 126 Q 84 125.6 126.1 126.1 Q 131.2 132.5 136.1 138.9 Q 227.1 138.9 318.1 139 Q 318.2 186.5 317.7 234 Q 177.8 234.8 37.9 234.1 Q 37.1 186.5 37.7 138.9 Z" stroke="#1c1917" stroke-width="1.6"/>
+  <path class="sk" d="M 38.8 139.4 Q 40.3 132.8 41.9 126.3 Q 83.8 126.5 125.6 126.4 Q 131.3 132.8 136.8 139.5 Q 227.4 140 317.9 139.8 Q 317.8 186.5 318.7 233.2 Q 178.3 234.3 37.9 233.9 Q 38.7 186.7 38.8 139.4 Z" stroke="#1c1917" stroke-width="0.9"/>
+  <path class="sk" d="M 40.8 140.1 Q 87.5 140.5 134.2 140.4" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 266.4 143 Q 286.2 142.9 306 143 Q 305.9 152.5 306 162 Q 286.2 162.3 266.4 162 Q 266.5 152.5 266.4 143 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 265.2 142.7 Q 286.1 142.3 306.9 142.6 M 306.2 142.5 Q 306.2 152.7 306.1 162.8 M 306.3 162.2 Q 286.3 162.5 266.2 162 M 266.2 163.7 Q 266.5 152.4 266.8 141.2" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path d="M 42 272 Q 182 271.8 322 272 Q 322.7 328 322 384 Q 182 384.8 42 384 Q 41.6 328 42 272 Z" fill="#e6e0d4"/>
+  <path d="M 38 268 Q 178 268 318 268 Q 317.2 324 318 380 Q 178 380.3 38 380 Q 37.6 324 38 268 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 35.5 267.7 Q 177.6 268.5 319.8 268.4 M 317.6 264.5 Q 318.6 322.9 318.4 381.3 M 318.6 380.4 Q 178.1 379.8 37.6 380.2 M 37.8 380.9 Q 36.9 323.2 37.6 265.6" stroke="#1c1917" stroke-width="1.6"/>
+  <path class="sk" d="M 37.1 268.3 Q 178.1 269.3 319 268.5 M 318.6 266 Q 318.1 323.5 318.3 381 M 318 380.8 Q 176.8 381 35.7 379.2 M 38.6 381.1 Q 38.6 323.9 37.4 266.6" stroke="#1c1917" stroke-width="0.9"/>
+  <path d="M 266.4 276 Q 286.2 276.2 306 276 Q 306.1 285.5 306 295 Q 286.2 294.6 266.4 295 Q 266.5 285.5 266.4 276 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 264.9 276.2 Q 285.8 276.7 306.7 276 M 305.6 275.1 Q 305.8 285.7 306.2 296.3 M 306.8 294.7 Q 286.2 295.2 265.5 294.8 M 266 296.2 Q 266.3 286 266 275.7" stroke="#b91c1c" stroke-width="1.2"/>
+  <path d="M 42 418 Q 182 418.4 322 418 Q 322 476 322 534 Q 182 533.2 42 534 Q 42.4 476 42 418 Z" fill="#e6e0d4"/>
+  <path d="M 38 414 Q 178 414.4 318 414 Q 317.3 472 318 530 Q 178 530.7 38 530 Q 38.4 472 38 414 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 35.7 414.2 Q 177 413.7 318.3 414.1 M 318.4 412 Q 319 472.4 318.2 532.7 M 319.7 529.7 Q 177.4 530.5 35.1 529.8 M 38.3 530.4 Q 37.8 471.2 38.3 412" stroke="#1d4ed8" stroke-width="1.6"/>
+  <path class="sk" d="M 36.4 413.4 Q 177.1 413.4 317.7 414.7 M 317.5 413.3 Q 317.4 472.7 317.7 532.1 M 319.1 529.7 Q 177.8 530.1 36.6 529.6 M 37.4 532.4 Q 37.1 471.9 38.4 411.4" stroke="#1d4ed8" stroke-width="0.9"/>
+  <path class="sk" d="M 374 112 Q 419.2 111.7 464.5 112 T 555 112.6" stroke="#1d4ed8" stroke-width="1.5"/>
+  <path class="sk" d="M 376 114.6 Q 464.5 115.1 553 114.6" stroke="#1d4ed8" stroke-width="0.8"/>
+  <path d="M 378 130 Q 500 130.2 622 130 Q 621.7 184 622 238 Q 500 238.5 378 238 Q 378.7 184 378 130 Z" fill="#e6e0d4"/>
+  <path d="M 374 126 Q 496 126.6 618 126 Q 617.5 180 618 234 Q 496 233.5 374 234 Q 373.5 180 374 126 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 373.8 125.7 Q 496.8 126.4 619.7 126.3 M 618.3 123.9 Q 617.9 179.4 618 234.9 M 618.8 233.9 Q 494.8 235 370.8 234.2 M 374.3 236.2 Q 373.3 180.4 374.1 124.6" stroke="#1c1917" stroke-width="1.6"/>
+  <path class="sk" d="M 372.2 125.6 Q 495.3 125.5 618.4 126.6 M 617.6 124.8 Q 618.6 180.3 618.1 235.7 M 618.7 233.8 Q 496.1 233.6 373.4 233.6 M 374 235.9 Q 372.8 181 373.5 126.1" stroke="#1c1917" stroke-width="0.9"/>
+  <path d="M 650 130 Q 770 130.1 890 130 Q 890.6 184 890 238 Q 770 238.9 650 238 Q 649.5 184 650 130 Z" fill="#e6e0d4"/>
+  <path d="M 646 126 Q 766 126.3 886 126 Q 886 180 886 234 Q 766 234.3 646 234 Q 646.1 180 646 126 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 645.2 126.3 Q 766.2 125.9 887.2 126.2 M 885.8 124.5 Q 886.6 180.1 886.2 235.7 M 885.9 234 Q 764.9 234.5 643.9 234 M 646.4 236.6 Q 646.1 180 646.4 123.4" stroke="#1c1917" stroke-width="1.6"/>
+  <path class="sk" d="M 643.7 126.5 Q 765.8 126.8 888 126.2 M 886.4 124.8 Q 887.5 180.4 886.8 235.9 M 886.5 234.4 Q 766.4 235.1 646.3 234.7 M 645.8 234.4 Q 646 180.3 645.8 126.2" stroke="#1c1917" stroke-width="0.9"/>
+  <path d="M 916 143 Q 918.1 136.5 920 130 Q 957 130.2 994 130 Q 999.1 136.5 1004 143 Q 1047 143.1 1090 143 Q 1090.1 190.5 1090 238 Q 1003 238.5 916 238 Q 915.4 190.5 916 143 Z" fill="#e6e0d4"/>
+  <path d="M 912 139 Q 914 132.5 916 126 Q 953 126.5 990 126 Q 995 132.5 1000 139 Q 1043 138.5 1086 139 Q 1085.5 186.5 1086 234 Q 999 233.7 912 234 Q 912.1 186.5 912 139 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 911.6 138.8 Q 913.8 132.4 915.9 126 Q 952.8 125.6 989.7 126.1 Q 995 132.6 1000.1 139.1 Q 1043 138.4 1086 139 Q 1085.4 186.7 1085.7 234.3 Q 999 233.7 912.3 234.3 Q 912.6 186.6 911.6 138.8 Z" stroke="#57534e" stroke-width="1.6"/>
+  <path class="sk" d="M 912.2 139.5 Q 914.2 132.4 916.6 125.4 Q 952.9 126.3 989.3 126.6 Q 995 133 1000.8 139.4 Q 1043.5 138.5 1086.2 138.8 Q 1086.5 186.2 1086.6 233.6 Q 998.9 234.4 911.2 234.5 Q 912.2 187 912.2 139.5 Z" stroke="#57534e" stroke-width="0.9"/>
+  <path class="sk" d="M 915.2 139.9 Q 956.5 139.8 997.7 139.9" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path class="sk" d="M 374 280.6 Q 412.2 281.6 450.5 280.2 T 527 280.1" stroke="#15803d" stroke-width="1.5"/>
+  <path class="sk" d="M 376 282.8 Q 450.5 282.2 525 282.7" stroke="#15803d" stroke-width="0.8"/>
+  <path d="M 378 315 Q 380 308.5 382 302 Q 419 302.1 456 302 Q 460.9 308.6 466 315 Q 521 314.6 576 315 Q 575.6 363.5 576 412 Q 477 412.4 378 412 Q 378 363.5 378 315 Z" fill="#e6e0d4"/>
+  <path d="M 374 311 Q 376 304.5 378 298 Q 415 298.1 452 298 Q 457.1 304.4 462 311 Q 517 311 572 311 Q 572.3 359.5 572 408 Q 473 408.3 374 408 Q 373.9 359.5 374 311 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 373.9 310.8 Q 376.1 304.6 378.1 298.3 Q 415.3 297.6 452.4 297.7 Q 457 304.4 461.8 310.9 Q 516.9 310.3 572.1 311.2 Q 571.4 359.6 572.1 408 Q 473.2 407.9 374.4 408.4 Q 374.8 359.6 373.9 310.8 Z" stroke="#b91c1c" stroke-width="1.6"/>
+  <path class="sk" d="M 373.9 311.4 Q 375.6 305 377.6 298.7 Q 414.5 297.6 451.5 297.2 Q 456.7 304.1 461.6 311.3 Q 516.8 311.5 572.1 311.5 Q 571.8 360 572.3 408.5 Q 473.5 408.4 374.8 407.3 Q 374.3 359.3 373.9 311.4 Z" stroke="#b91c1c" stroke-width="0.9"/>
+  <path class="sk" d="M 376.8 311.6 Q 418.3 311.9 459.8 311.8" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 464.8 314 Q 513.4 314.8 562 314 Q 562.2 323.5 562 333 Q 513.4 333 464.8 333 Q 464.8 323.5 464.8 314 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 463.9 313.8 Q 513.2 314 562.5 313.9 M 561.9 312.6 Q 561.7 323.7 561.7 334.7 M 563 333 Q 513 333.3 463.1 332.6 M 464.7 334.5 Q 465 323.4 464.9 312.3" stroke="#b91c1c" stroke-width="1.2"/>
+  <path d="M 628 315 Q 630.1 308.5 632 302 Q 671 302.1 710 302 Q 715 308.5 720 315 Q 779 315.4 838 315 Q 837.3 363.5 838 412 Q 733 412.3 628 412 Q 628 363.5 628 315 Z" fill="#e6e0d4"/>
+  <path d="M 624 311 Q 625.9 304.5 628 298 Q 667 297.5 706 298 Q 711.1 304.4 716 311 Q 775 310.8 834 311 Q 833.9 359.5 834 408 Q 729 407.6 624 408 Q 624.3 359.5 624 311 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 624.4 310.8 Q 626.2 304.3 628.3 297.9 Q 667.1 298 705.9 298 Q 711.2 304.5 716.4 311 Q 775 310.6 833.6 310.9 Q 833.8 359.5 834.1 408.1 Q 728.9 407.6 623.7 407.8 Q 624.2 359.3 624.4 310.8 Z" stroke="#1d4ed8" stroke-width="1.6"/>
+  <path class="sk" d="M 624.4 310.8 Q 626.5 304.1 628.7 297.3 Q 667 297.5 705.3 297.3 Q 710.5 304.1 716 310.7 Q 774.7 310.3 833.5 310.2 Q 833.3 358.7 834.5 407.2 Q 729.4 408.8 624.2 408.8 Q 624.4 359.8 624.4 310.8 Z" stroke="#1d4ed8" stroke-width="0.9"/>
+  <path class="sk" d="M 627.2 312 Q 670.7 312.5 714.3 312.4" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 728.8 314 Q 777.4 314 826 314 Q 825.9 323.5 826 333 Q 777.4 332.4 728.8 333 Q 728.9 323.5 728.8 314 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 728.6 313.7 Q 777.4 314 826.3 314.4 M 826.3 311.9 Q 826.2 323.1 825.8 334.3 M 826.8 333 Q 777.1 333.6 727.4 333.3 M 729.2 334.5 Q 728.7 323.6 728.6 312.6" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path d="M 890 315 Q 892 308.5 894 302 Q 934 302.4 974 302 Q 979 308.5 984 315 Q 1037 314.8 1090 315 Q 1089.4 363.5 1090 412 Q 990 411.3 890 412 Q 889.3 363.5 890 315 Z" fill="#e6e0d4"/>
+  <path d="M 886 311 Q 887.9 304.5 890 298 Q 930 298.1 970 298 Q 975 304.5 980 311 Q 1033 310.7 1086 311 Q 1085.6 359.5 1086 408 Q 986 407.5 886 408 Q 886 359.5 886 311 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 886.4 311.1 Q 888.1 304.5 890.1 298 Q 930.2 297.9 970.2 298.3 Q 975.2 304.6 980 311 Q 1033.1 310.5 1086.2 311.3 Q 1086.8 359.5 1086.1 407.7 Q 985.9 407.6 885.7 407.9 Q 886.7 359.5 886.4 311.1 Z" stroke="#15803d" stroke-width="1.6"/>
+  <path class="sk" d="M 885.5 311.4 Q 887.7 304.3 889.9 297.2 Q 930.3 297.8 970.7 297.3 Q 975.4 303.7 980 310.2 Q 1032.8 310.8 1085.6 310.8 Q 1085.8 359.4 1085.8 408 Q 986.3 407.7 886.8 408.2 Q 885.5 359.8 885.5 311.4 Z" stroke="#15803d" stroke-width="0.9"/>
+  <path class="sk" d="M 888.7 312.2 Q 933.5 311.6 978.2 311.9" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 1004.4 314 Q 1040.2 314.2 1076 314 Q 1076.2 323.5 1076 333 Q 1040.2 333.2 1004.4 333 Q 1004.5 323.5 1004.4 314 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 1002.4 314.2 Q 1039.8 314.8 1077.3 314.4 M 1076.3 312.6 Q 1076.6 323.5 1076.4 334.4 M 1077.7 332.9 Q 1041 332.7 1004.2 332.6 M 1004.1 334.3 Q 1004.4 323.5 1004.7 312.7" stroke="#15803d" stroke-width="1.2"/>
+  <path d="M 378 459 Q 380.1 452.5 382 446 Q 428 446.6 474 446 Q 478.9 452.5 484 459 Q 594 458.5 704 459 Q 704.2 499.5 704 540 Q 541 540.1 378 540 Q 378.1 499.5 378 459 Z" fill="#e6e0d4"/>
+  <path d="M 374 455 Q 376 448.5 378 442 Q 424 442 470 442 Q 474.9 448.6 480 455 Q 590 454.5 700 455 Q 700.5 495.5 700 536 Q 537 536 374 536 Q 373.4 495.5 374 455 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 373.9 454.8 Q 376.2 448.3 378.2 441.7 Q 424.1 442.6 470 442.3 Q 475 448.7 480.1 454.9 Q 589.9 454.8 699.8 455.4 Q 699.6 495.8 700.2 536.2 Q 537 535.5 373.8 535.8 Q 374.5 495.3 373.9 454.8 Z" stroke="#15803d" stroke-width="1.6"/>
+  <path class="sk" d="M 374.4 454.3 Q 375.9 448 377.2 441.6 Q 423.9 442.4 470.5 441.7 Q 474.9 448.3 479.2 454.9 Q 589.3 454.3 699.4 454.9 Q 699.6 495.4 700.4 536 Q 537.2 536.6 374.1 536 Q 373.4 495.1 374.4 454.3 Z" stroke="#15803d" stroke-width="0.9"/>
+  <path class="sk" d="M 376.7 456 Q 427.5 456.3 478.3 456" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 616.4 458 Q 652.2 458 688 458 Q 687.9 467.5 688 477 Q 652.2 477 616.4 477 Q 616.5 467.5 616.4 458 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 615.8 458.3 Q 652.4 458.8 688.9 458.2 M 688.2 456.7 Q 687.6 467.7 687.6 478.7 M 688.4 477.4 Q 651.7 478.1 615 476.9 M 616.6 478.8 Q 616.3 467.9 616.6 456.9" stroke="#15803d" stroke-width="1.2"/>
+  <path d="M 758 459 Q 759.9 452.5 762 446 Q 796 445.4 830 446 Q 835 452.5 840 459 Q 965 459 1090 459 Q 1089.7 499.5 1090 540 Q 924 540.2 758 540 Q 758.6 499.5 758 459 Z" fill="#e6e0d4"/>
+  <path d="M 754 455 Q 756 448.5 758 442 Q 792 442 826 442 Q 831 448.5 836 455 Q 961 455.5 1086 455 Q 1085.7 495.5 1086 536 Q 920 535.5 754 536 Q 753.6 495.5 754 455 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 753.7 454.6 Q 755.8 448.4 758.1 442.2 Q 791.9 442 825.8 442.1 Q 830.8 448.6 835.8 455.1 Q 961.1 455.8 1086.4 455.3 Q 1086.3 495.5 1085.8 535.6 Q 919.8 536 753.8 536 Q 753.5 495.3 753.7 454.6 Z" stroke="#1d4ed8" stroke-width="1.6"/>
+  <path class="sk" d="M 754.1 454.4 Q 755.9 448.2 758 442 Q 792.3 442.6 826.5 442.1 Q 831.5 448.5 836.7 454.7 Q 961.3 455.4 1086 454.7 Q 1086.1 495.6 1085.2 536.4 Q 919.7 537 754.3 536.8 Q 754.6 495.6 754.1 454.4 Z" stroke="#1d4ed8" stroke-width="0.9"/>
+  <path class="sk" d="M 757.1 455.7 Q 795.4 456.2 833.6 456.4" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 989.6 458 Q 1031.8 457.8 1074 458 Q 1074 467.5 1074 477 Q 1031.8 477.5 989.6 477 Q 989.5 467.5 989.6 458 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 988.1 458.2 Q 1031.2 458.3 1074.3 458.2 M 1073.9 457.1 Q 1074.1 467.6 1074.2 478.1 M 1074.5 477.3 Q 1031.7 478 988.9 476.8 M 989.3 479.2 Q 989.4 468.4 989.2 457.6" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path d="M 34 558 Q 560 557.3 1086 558 Q 1085.5 615 1086 672 Q 560 672.5 34 672 Q 33.4 615 34 558 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 32.5 557.8 Q 560.1 559 1087.6 558.3 M 1086 557.1 Q 1086.5 614.9 1085.8 672.7 M 1087.5 672.2 Q 560.2 672.4 33 671.8 M 34 673 Q 34.8 614.8 33.9 556.7" stroke="#57534e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M 52 600 Q 148 600 244 600 Q 244.5 630 244 660 Q 148 659.3 52 660 Q 52.7 630 52 600 Z" fill="#e6e0d4"/>
+  <path d="M 48 596 Q 144 595.8 240 596 Q 239.5 626 240 656 Q 144 655.2 48 656 Q 48.6 626 48 596 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 44.7 595.8 Q 143.1 595.1 241.5 595.8 M 239.7 596 Q 239.4 626.9 239.9 657.7 M 241.1 656.4 Q 143.4 656.8 45.7 655.8 M 47.8 657.9 Q 47.5 626.3 47.8 594.7" stroke="#1c1917" stroke-width="1.4"/>
+  <path class="sk" d="M 46.6 595.6 Q 143.6 596.6 240.6 596.1 M 240.5 595.4 Q 240.4 625.6 240.8 655.7 M 240.9 656.7 Q 143.9 656.8 46.9 656.1 M 47.4 656.7 Q 46.5 625.8 47.5 594.9" stroke="#1c1917" stroke-width="0.8"/>
+  <path d="M 258 600 Q 354 599.7 450 600 Q 449.5 630 450 660 Q 354 660.7 258 660 Q 258 630 258 600 Z" fill="#e6e0d4"/>
+  <path d="M 254 596 Q 350 596.4 446 596 Q 445.4 626 446 656 Q 350 655.8 254 656 Q 253.4 626 254 596 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 251.6 596.3 Q 350.4 596.1 449.2 596.2 M 446 595.6 Q 446.3 626.2 446.4 656.8 M 448.6 655.7 Q 350.7 655.5 252.8 655.7 M 253.8 657.8 Q 254.7 626.7 253.8 595.6" stroke="#1c1917" stroke-width="1.4"/>
+  <path class="sk" d="M 252.7 595.4 Q 350.3 595.6 447.8 596.8 M 445.4 594.8 Q 446.1 625.9 446 657.1 M 446.8 656.5 Q 350.2 656.3 253.5 655.9 M 254.7 658.2 Q 253.5 626.3 253.9 594.3" stroke="#1c1917" stroke-width="0.8"/>
+  <path d="M 464 600 Q 560 600.8 656 600 Q 656.5 630 656 660 Q 560 660.8 464 660 Q 464.2 630 464 600 Z" fill="#e6e0d4"/>
+  <path d="M 460 596 Q 556 595.4 652 596 Q 651.7 626 652 656 Q 556 656.3 460 656 Q 460.3 626 460 596 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 458 596.1 Q 555.1 595.7 652.2 595.7 M 651.9 594 Q 651.9 625.7 651.8 657.4 M 654.9 655.8 Q 556.7 655.8 458.5 656.4 M 459.9 658.3 Q 460.4 626.6 460.4 594.9" stroke="#1c1917" stroke-width="1.4"/>
+  <path class="sk" d="M 458.3 595.5 Q 555.7 595.2 653.1 596 M 651.7 595.7 Q 651.4 627.1 651.6 658.4 M 654 655.9 Q 556.5 656.9 459 656.3 M 460.6 657.6 Q 459.1 626.8 459.4 596.1" stroke="#1c1917" stroke-width="0.8"/>
+  <path d="M 670 600 Q 766 600.6 862 600 Q 862.4 630 862 660 Q 766 660.4 670 660 Q 669.3 630 670 600 Z" fill="#e6e0d4"/>
+  <path d="M 666 596 Q 762 595.3 858 596 Q 857.5 626 858 656 Q 762 655.5 666 656 Q 665.9 626 666 596 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 663 595.9 Q 761 595.9 859 596 M 857.9 593.4 Q 858.8 625.9 858.1 658.4 M 858 655.6 Q 760.8 656 663.5 656.2 M 665.8 656.3 Q 666.9 624.4 666.2 592.6" stroke="#1c1917" stroke-width="1.4"/>
+  <path class="sk" d="M 664.9 595.4 Q 762 594.9 859.2 595.7 M 858.1 595.2 Q 857.5 626.3 857.8 657.4 M 858.7 656.3 Q 762.3 656.1 665.8 655.4 M 665.1 656.8 Q 666.5 626.7 666.1 596.4" stroke="#1c1917" stroke-width="0.8"/>
+  <path d="M 876 600 Q 972 600.1 1068 600 Q 1068.5 630 1068 660 Q 972 660.7 876 660 Q 876.6 630 876 600 Z" fill="#e6e0d4"/>
+  <path d="M 872 596 Q 968 596.4 1064 596 Q 1063.8 626 1064 656 Q 968 655.3 872 656 Q 872.1 626 872 596 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 868.9 596.4 Q 967.2 596.6 1065.5 595.6 M 1064.3 595.5 Q 1064.7 626.5 1064.4 657.4 M 1065.7 656.3 Q 968.5 655.3 871.2 656.3 M 872.2 658.4 Q 872.7 626.3 871.9 594.2" stroke="#1c1917" stroke-width="1.4"/>
+  <path class="sk" d="M 872.2 595.4 Q 968 596.4 1063.8 595.6 M 1064.4 595.5 Q 1063.5 626.1 1063.1 656.8 M 1065.2 655.8 Q 968.3 656.5 871.3 656.5 M 872.5 656.9 Q 872 626.4 871.4 595.9" stroke="#1c1917" stroke-width="0.8"/>
+  </g>
+  <g id="layer-labels">
+  <text class="s" x="32" y="46" font-size="22" font-weight="700" fill="#1c1917">AI Foundation — Vault Structure</text>
+  <text class="m" x="32" y="74" font-size="12.2" fill="#57534e">wiregraph of &lt;your vault&gt;/ · plain-text memory &amp; rules</text>
+  <text class="m" x="991.6" y="45" font-size="10.8" font-weight="700" text-anchor="middle" fill="#1c1917">&lt;your vault&gt;/ · plain text</text>
+  <text class="m" x="36" y="108" font-size="11.5" font-weight="700" fill="#1c1917">1. BOOT &amp; INDEXES</text>
+  <text class="m" x="52" y="158" font-size="13" font-weight="700" fill="#1d4ed8">anchors/</text>
+  <text class="m" x="286.2" y="156" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">BOOT</text>
+  <text class="m" x="52" y="180" font-size="10.8" fill="#1c1917">CLAUDE.md · AGENTS.md · GEMINI.md</text>
+  <text class="s" x="52" y="200" font-size="11" fill="#57534e">Runtime pointers at session start</text>
+  <text class="s" x="52" y="218" font-size="10.5" fill="#57534e">Directs agent straight to primer.md</text>
+  <rect x="156.8" y="242.5" width="42.5" height="15" fill="#faf7f2" stroke="none"/>
+  <text class="m" x="178" y="254" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">boots</text>
+  <text class="m" x="52" y="290" font-size="13" font-weight="700" fill="#1c1917">primer.md</text>
+  <text class="m" x="286.2" y="289" font-size="9.8" font-weight="700" text-anchor="middle" fill="#b91c1c">GATE</text>
+  <text class="m" x="52" y="312" font-size="11.2" font-weight="700" fill="#b91c1c">HALT + role + mutex</text>
+  <text class="s" x="52" y="334" font-size="11" fill="#1c1917">• Check working/HALT before acting</text>
+  <text class="s" x="52" y="354" font-size="11" fill="#1c1917">• Verify active role &amp; mutex lock</text>
+  <text class="s" x="52" y="371" font-size="10.2" fill="#57534e">Vault orientation map</text>
+  <rect x="150.2" y="388.5" width="55.5" height="15" fill="#faf7f2" stroke="none"/>
+  <text class="m" x="178" y="400" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">indexes</text>
+  <text class="m" x="52" y="437" font-size="12" font-weight="700" fill="#1d4ed8">MEMORY.md &amp; topics/index.md</text>
+  <text class="s" x="52" y="462" font-size="11.2" fill="#1c1917">Master memory &amp; topic maps</text>
+  <text class="m" x="52" y="484" font-size="11" fill="#1c1917">• [[wiki-links]] across layers</text>
+  <text class="m" x="52" y="505" font-size="10.8" fill="#57534e">• MEMORY.md &lt; 200 lines · by tag</text>
+  <rect x="330" y="239.5" width="28" height="15" fill="#faf7f2" stroke="none"/>
+  <text class="m" x="344" y="251" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">L0</text>
+  <text class="m" x="374" y="108" font-size="11.5" font-weight="700" fill="#1c1917">2. GOVERNANCE &amp; SKELETONS</text>
+  <text class="m" x="388" y="149" font-size="13" font-weight="700" fill="#1d4ed8">rules/INDEX.md</text>
+  <text class="s" x="388" y="172" font-size="11.2" font-weight="700" fill="#1c1917">Layer 0 always (hard rules)</text>
+  <text class="m" x="388" y="193" font-size="11" fill="#1c1917">Layer 1 on trigger: 00..09</text>
+  <text class="s" x="388" y="214" font-size="10.5" fill="#57534e">safety, memory, code, lessons</text>
+  <text class="m" x="660" y="149" font-size="12.5" font-weight="700" fill="#1c1917">agents/&lt;role&gt;/agent.md</text>
+  <text class="s" x="660" y="173" font-size="11" fill="#1c1917">Core: orchestrator, developer</text>
+  <text class="s" x="660" y="194" font-size="11" fill="#57534e">Opt: operator, watcher,</text>
+  <text class="m" x="660" y="213" font-size="11" fill="#57534e">     librarian</text>
+  <text class="m" x="926" y="158" font-size="12.5" font-weight="700" fill="#1c1917">templates/</text>
+  <text class="s" x="926" y="181" font-size="10.8" fill="#57534e">Skeletons for files:</text>
+  <text class="s" x="926" y="200" font-size="10.5" fill="#1c1917">memory, inbox/outbox,</text>
+  <text class="s" x="926" y="218" font-size="10.5" fill="#1c1917">audit YAML, loop tasks</text>
+  <text class="m" x="374" y="276" font-size="11.5" font-weight="700" fill="#1c1917">3. FIVE MEMORY LAYERS</text>
+  <text class="m" x="1084" y="276" font-size="10.5" text-anchor="end" fill="#57534e">working/ -&gt; episodic/ -&gt; semantic/  ·  writes -&gt; audit/</text>
+  <text class="m" x="386" y="330" font-size="12.8" font-weight="700" fill="#b91c1c">working/</text>
+  <text class="m" x="513.4" y="327" font-size="9.8" font-weight="700" text-anchor="middle" fill="#b91c1c">current round</text>
+  <text class="s" x="386" y="353" font-size="10.8" fill="#1c1917">current.md, inboxes,</text>
+  <text class="s" x="386" y="371" font-size="10.8" fill="#1c1917">handoffs, active loops</text>
+  <text class="m" x="386" y="392" font-size="10.2" fill="#b91c1c">HALT flag · live state</text>
+  <rect x="567" y="346.5" width="62" height="15" fill="#faf7f2" stroke="none"/>
+  <text class="m" x="598" y="358" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">promotes</text>
+  <text class="m" x="636" y="330" font-size="12.4" font-weight="700" fill="#1d4ed8">episodic/</text>
+  <text class="m" x="777.4" y="327" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">7d-&gt;30d-&gt;180d</text>
+  <text class="s" x="636" y="353" font-size="10.8" fill="#1c1917">Events, decisions-in-time,</text>
+  <text class="s" x="636" y="371" font-size="10.8" fill="#1c1917">daily &amp; weekly summaries</text>
+  <text class="m" x="636" y="392" font-size="10.2" fill="#57534e">Compacts &amp; decays by age</text>
+  <rect x="829" y="346.5" width="62" height="15" fill="#faf7f2" stroke="none"/>
+  <text class="m" x="860" y="358" font-size="10.5" font-weight="700" text-anchor="middle" fill="#15803d">distills</text>
+  <text class="m" x="898" y="330" font-size="12.8" font-weight="700" fill="#15803d">semantic/</text>
+  <text class="m" x="1040.2" y="327" font-size="9.8" font-weight="700" text-anchor="middle" fill="#15803d">permanent</text>
+  <text class="m" x="898" y="353" font-size="10.8" fill="#1c1917">decisions.md, projects/</text>
+  <text class="s" x="898" y="371" font-size="10.8" fill="#1c1917">Lasting facts &amp; cards</text>
+  <text class="m" x="898" y="392" font-size="10.4" font-weight="700" fill="#15803d">decay_after: never</text>
+  <text class="m" x="388" y="474" font-size="12.8" font-weight="700" fill="#15803d">procedural/</text>
+  <text class="m" x="652.2" y="471" font-size="9.8" font-weight="700" text-anchor="middle" fill="#15803d">permanent</text>
+  <text class="s" x="388" y="497" font-size="11" fill="#1c1917">Verified checklists &amp; steps</text>
+  <text class="s" x="388" y="517" font-size="10.5" fill="#57534e">Repeatable workflows &amp; methods</text>
+  <rect x="709" y="483.5" width="36" height="15" fill="#faf7f2" stroke="none"/>
+  <text class="m" x="727" y="495" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">logs</text>
+  <text class="m" x="768" y="474" font-size="12.8" font-weight="700" fill="#1d4ed8">audit/</text>
+  <text class="m" x="1031.8" y="471" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">append-only</text>
+  <text class="m" x="768" y="497" font-size="11" fill="#1c1917">YYYY-MM-DD.yaml · append-only</text>
+  <text class="s" x="768" y="517" font-size="10.5" fill="#57534e">Every memory write &amp; role takeover</text>
+  <text class="m" x="50" y="581" font-size="11.2" font-weight="700" fill="#57534e">4. EXTRAS/ · OPTIONAL OUTSIDE VAULT (OPT-IN)</text>
+  <text class="m" x="1070" y="581" font-size="10.2" text-anchor="end" fill="#57534e">deterministic helpers &amp; hooks · not required for pure-instruction use</text>
+  <text class="m" x="60" y="620" font-size="11.5" font-weight="700" fill="#1d4ed8">audit_append.py</text>
+  <text class="s" x="60" y="642" font-size="10.5" fill="#57534e">Locked YAML + clock</text>
+  <text class="m" x="266" y="620" font-size="11.5" font-weight="700" fill="#1d4ed8">build_indexes.py</text>
+  <text class="s" x="266" y="642" font-size="10.5" fill="#57534e">Frontmatter -&gt; index</text>
+  <text class="m" x="472" y="620" font-size="11.5" font-weight="700" fill="#1d4ed8">vault_check.py</text>
+  <text class="s" x="472" y="642" font-size="10.5" fill="#57534e">Links + shrink check</text>
+  <text class="m" x="678" y="620" font-size="11.5" font-weight="700" fill="#1d4ed8">vault_search.py</text>
+  <text class="s" x="678" y="642" font-size="10.5" fill="#57534e">BM25 + bge-m3</text>
+  <text class="m" x="884" y="620" font-size="11.5" font-weight="700" fill="#1d4ed8">hooks/</text>
+  <text class="s" x="884" y="642" font-size="10.5" fill="#57534e">Re-inject L0 + HALT</text>
+  </g>
 </svg>

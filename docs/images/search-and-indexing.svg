@@ -1,237 +1,245 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-labelledby="title desc">
   <title id="title">AI Foundation — Context-Based Indexing &amp; Search</title>
-  <desc id="desc">How context-layered vault directories feed frontmatter index generation, Layer 0-2 pruning and local BM25 plus bge-m3 search, and where the graph boundary sits.</desc>
-
+  <desc id="desc">Context-layered vault directories feeding frontmatter indexes, Layer 0-2 pruning, BM25 + bge-m3 RRF search, and graph boundary.</desc>
   <defs>
-    <style>
-      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
-      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
-      .subtitle { font-size: 13px; fill: #94a3b8; }
-      .zone-label { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; }
-      .card-head { font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; }
-      .card-title { font-size: 13px; font-weight: 700; }
-      .body { font-size: 11.5px; fill: #cbd5e1; }
-      .muted { font-size: 11px; fill: #94a3b8; }
-      .badge { font-size: 10.5px; font-weight: 600; }
-    </style>
-
-    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
-    </marker>
-    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" />
-    </marker>
-    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8" />
-    </marker>
+    <style>.s{font-family:'DejaVu Sans', 'Liberation Sans', sans-serif}.m{font-family:'DejaVu Sans Mono', 'Liberation Mono', monospace}.sk{fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+    <pattern id="bp-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.15" fill="#e6e0d4"/>
+    </pattern>
   </defs>
-
-  <!-- Outer Dark-Slate Card -->
-  <rect x="2" y="2" width="1116" height="756" rx="18" fill="#0b1220" stroke="#1e293b" stroke-width="1.5" />
-
-  <!-- Header -->
-  <text x="28" y="42" class="sans title">AI Foundation — Context-Based Indexing &amp; Search</text>
-  <text x="28" y="64" class="sans subtitle">How context-layered directories feed frontmatter indexes, keyword + bge-m3 reranking, and where the graph boundary sits</text>
-
-  <rect x="920" y="26" width="172" height="28" rx="14" fill="#111a2e" stroke="#334155" stroke-width="1" />
-  <text x="1006" y="44" text-anchor="middle" class="mono badge" fill="#cbd5e1">extras/ + Layer 0-2</text>
-
-  <!-- ==================== ZONE 1: LEFT COLUMN — CONTEXT-LAYERED VAULT ==================== -->
-  <rect x="28" y="88" width="348" height="644" rx="12" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" />
-  <text x="44" y="110" class="sans zone-label" fill="#38bdf8">1. CONTEXT-LAYERED VAULT</text>
-  <text x="360" y="110" text-anchor="end" class="mono muted">&lt;your vault&gt;/</text>
-
-  <!-- 1. rules/ -->
-  <rect x="44" y="124" width="316" height="75" rx="9" fill="#17233b" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.2" />
-  <text x="58" y="146" class="mono card-title" fill="#c4b5fd">rules/</text>
-  <rect x="254" y="132" width="94" height="20" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1" />
-  <text x="301" y="146" text-anchor="middle" class="sans badge" fill="#ddd6fe">Layer 0 / 1</text>
-  <text x="58" y="168" class="mono body" fill="#e2e8f0">INDEX.md, 00..09-*.md</text>
-  <text x="58" y="186" class="sans muted">Layer 0 always · Layer 1 on trigger</text>
-
-  <!-- 2. agents/<role>/agent.md -->
-  <rect x="44" y="210" width="316" height="75" rx="9" fill="#17233b" stroke="#f472b6" stroke-opacity="0.6" stroke-width="1.2" />
-  <text x="58" y="232" class="mono card-title" fill="#f9a8d4">agents/&lt;role&gt;/agent.md</text>
-  <rect x="274" y="218" width="74" height="20" rx="10" fill="#500724" stroke="#f472b6" stroke-opacity="0.6" stroke-width="1" />
-  <text x="311" y="232" text-anchor="middle" class="sans badge" fill="#fbcfe8">Layer 0</text>
-  <text x="58" y="254" class="sans body">Core &amp; optional role definitions</text>
-  <text x="58" y="272" class="sans muted">orchestrator, developer + optional roles</text>
-
-  <!-- 3. working/current.md (Amber, dashed badge not indexed) -->
-  <rect x="44" y="296" width="316" height="75" rx="9" fill="#17233b" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.3" />
-  <text x="58" y="318" class="mono card-title" fill="#fbbf24">working/current.md</text>
-  <rect x="252" y="304" width="96" height="20" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="3 2" />
-  <text x="300" y="318" text-anchor="middle" class="sans badge" fill="#fcd34d">not indexed</text>
-  <text x="58" y="340" class="sans body">Live round state only</text>
-  <text x="58" y="358" class="sans muted">Excluded from index builder</text>
-
-  <!-- 4. semantic/ -->
-  <rect x="44" y="382" width="316" height="75" rx="9" fill="#17233b" stroke="#10b981" stroke-opacity="0.7" stroke-width="1.2" />
-  <text x="58" y="404" class="mono card-title" fill="#34d399">semantic/</text>
-  <rect x="264" y="390" width="84" height="20" rx="10" fill="#022c22" stroke="#10b981" stroke-opacity="0.6" stroke-width="1" />
-  <text x="306" y="404" text-anchor="middle" class="sans badge" fill="#6ee7b7">permanent</text>
-  <text x="58" y="426" class="mono body" fill="#e2e8f0">decisions.md, projects/*.md</text>
-  <text x="58" y="444" class="sans muted">Lasting facts &amp; project cards</text>
-
-  <!-- 5. episodic/ -->
-  <rect x="44" y="468" width="316" height="75" rx="9" fill="#17233b" stroke="#3b82f6" stroke-opacity="0.7" stroke-width="1.2" />
-  <text x="58" y="490" class="mono card-title" fill="#60a5fa">episodic/</text>
-  <rect x="264" y="476" width="84" height="20" rx="10" fill="#172554" stroke="#3b82f6" stroke-opacity="0.6" stroke-width="1" />
-  <text x="306" y="490" text-anchor="middle" class="sans badge" fill="#93c5fd">by date</text>
-  <text x="58" y="512" class="mono body" fill="#e2e8f0">YYYY-MM-DD-*.md</text>
-  <text x="58" y="530" class="sans muted">Events &amp; compacted summaries</text>
-
-  <!-- 6. procedural/ -->
-  <rect x="44" y="554" width="316" height="75" rx="9" fill="#17233b" stroke="#8b5cf6" stroke-opacity="0.7" stroke-width="1.2" />
-  <text x="58" y="576" class="mono card-title" fill="#c4b5fd">procedural/</text>
-  <rect x="264" y="562" width="84" height="20" rx="10" fill="#2e1065" stroke="#8b5cf6" stroke-opacity="0.6" stroke-width="1" />
-  <text x="306" y="576" text-anchor="middle" class="sans badge" fill="#ddd6fe">how-to</text>
-  <text x="58" y="598" class="mono body" fill="#e2e8f0">&lt;verb-object&gt;.md</text>
-  <text x="58" y="616" class="sans muted">How-to checklists</text>
-
-  <!-- 7. topics/index.md & MEMORY.md -->
-  <rect x="44" y="640" width="316" height="75" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.2" />
-  <text x="58" y="662" class="mono" font-size="11.5" font-weight="700" fill="#7dd3fc">topics/index.md &amp; MEMORY.md</text>
-  <rect x="274" y="648" width="74" height="20" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1" />
-  <text x="311" y="662" text-anchor="middle" class="sans badge" fill="#7dd3fc">Layer 2</text>
-  <text x="58" y="684" class="sans body">Generated [[wiki-link]] directories</text>
-  <text x="58" y="702" class="sans muted">On-demand navigation maps</text>
-
-  <!-- ==================== CONNECTORS: VAULT -> INDEXING & SEARCH ==================== -->
-  <!-- Dashed collector bus (x=387) from rules, agents, semantic, episodic, procedural -> Indexing -->
-  <line x1="360" y1="161" x2="387" y2="161" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
-  <line x1="360" y1="247" x2="387" y2="247" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
-  <line x1="360" y1="419" x2="387" y2="419" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
-  <line x1="360" y1="505" x2="387" y2="505" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
-  <line x1="360" y1="591" x2="387" y2="591" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
-  <line x1="387" y1="161" x2="387" y2="591" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
-  <circle cx="387" cy="161" r="2.5" fill="#38bdf8" />
-  <circle cx="387" cy="247" r="2.5" fill="#38bdf8" />
-  <circle cx="387" cy="419" r="2.5" fill="#38bdf8" />
-  <circle cx="387" cy="505" r="2.5" fill="#38bdf8" />
-  <circle cx="387" cy="591" r="2.5" fill="#38bdf8" />
-  <line x1="387" y1="205" x2="411" y2="205" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-sky)" />
-
-  <!-- Solid connector from topics/index.md & MEMORY.md -> Path A (Layer 2) -->
-  <path d="M 360 677 L 400 677 L 400 424 L 411 424" fill="none" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
-
-  <!-- Dashed connector from Vault -> Path B (vault_search.py scans *.md) -->
-  <line x1="376" y1="553" x2="411" y2="553" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-slate)" />
-
-  <!-- ==================== ZONE 2: TOP RIGHT — CONTEXT -> INDEXING ==================== -->
-  <rect x="414" y="88" width="678" height="236" rx="12" fill="#111a2e" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5" />
-  <text x="430" y="110" class="sans zone-label" fill="#c4b5fd">2. CONTEXT → INDEXING (build_indexes.py)</text>
-  <text x="1076" y="110" text-anchor="end" class="mono muted">extras/scripts/build_indexes.py</text>
-
-  <!-- Step A: Parse YAML Frontmatter -->
-  <rect x="430" y="124" width="292" height="184" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2" />
-  <text x="444" y="144" class="sans card-head" fill="#7dd3fc">STEP A · PARSE YAML FRONTMATTER</text>
-  <text x="444" y="164" class="sans card-title" fill="#f8fafc">Read metadata fields</text>
-  <text x="444" y="185" class="mono body" fill="#e2e8f0">type · topics · importance</text>
-  <text x="444" y="203" class="mono body" fill="#e2e8f0">created · description</text>
-
-  <rect x="444" y="218" width="264" height="76" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="4 3" />
-  <text x="455" y="236" class="sans badge" fill="#fcd34d">SKIPPED BY INDEXER</text>
-  <text x="455" y="254" class="mono muted" style="font-size: 9.8px;">working/ · audit/ · agents/&lt;role&gt;/memory/</text>
-  <text x="455" y="271" class="sans muted">Folder <tspan class="mono">README.md</tspan> (outside&#160;<tspan class="mono">semantic/</tspan>)</text>
-  <text x="455" y="286" class="sans muted">Hidden dot-directories &amp; dotfiles</text>
-
-  <!-- Arrow Step A -> Step B -->
-  <line x1="722" y1="216" x2="746" y2="216" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrow-sky)" />
-
-  <!-- Step B: Write Generated Blocks -->
-  <rect x="749" y="124" width="327" height="184" rx="9" fill="#17233b" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.2" />
-  <text x="763" y="144" class="sans card-head" fill="#6ee7b7">STEP B · WRITE GENERATED BLOCKS</text>
-  <text x="763" y="163" class="mono muted">&lt;!-- generated:start / end --&gt;</text>
-
-  <!-- Sub-box: topics/index.md -->
-  <rect x="763" y="175" width="299" height="53" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.1" />
-  <text x="774" y="194" class="mono card-title" fill="#7dd3fc">topics/index.md</text>
-  <text x="774" y="215" class="sans body" font-size="11">Alphabetical <tspan class="mono" fill="#e2e8f0">## topic</tspan> → <tspan class="mono" fill="#e2e8f0">- [[path/file|Name]]</tspan></text>
-
-  <!-- Sub-box: MEMORY.md -->
-  <rect x="763" y="236" width="299" height="60" rx="7" fill="#0f172a" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.1" />
-  <text x="774" y="255" class="mono card-title" fill="#34d399">MEMORY.md</text>
-  <text x="1052" y="254" text-anchor="end" class="mono badge" fill="#6ee7b7">&lt; 200 lines</text>
-  <text x="774" y="273" class="sans muted">User profile · Projects · Facts · Procedures</text>
-  <text x="774" y="288" class="sans muted">Behavior rules · Agents · max 10 Episodes</text>
-
-  <!-- ==================== ZONE 3: BOTTOM RIGHT — SEARCH & GRAPH BOUNDARY ==================== -->
-  <rect x="414" y="340" width="678" height="392" rx="12" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" />
-  <text x="430" y="362" class="sans zone-label" fill="#38bdf8">3. CONTEXT → SEARCH &amp; GRAPH BOUNDARY</text>
-
-  <!-- PATH A: Instruction-Only Context Pruning -->
-  <rect x="430" y="374" width="646" height="94" rx="9" fill="#17233b" stroke="#64748b" stroke-opacity="0.7" stroke-width="1.2" />
-  <text x="444" y="394" class="sans card-head" fill="#e2e8f0">PATH A · INSTRUCTION-ONLY CONTEXT PRUNING (LAYER 0–2 + GREP)</text>
-
-  <!-- Path A pipeline boxes (y=406..454) -->
-  <rect x="444" y="406" width="96" height="48" rx="7" fill="#0f172a" stroke="#475569" stroke-width="1" />
-  <text x="492" y="426" text-anchor="middle" class="sans badge" fill="#f8fafc">Task context</text>
-  <text x="492" y="443" text-anchor="middle" class="sans muted">Intent &amp; terms</text>
-
-  <line x1="540" y1="430" x2="552" y2="430" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-sky)" />
-
-  <rect x="554" y="406" width="118" height="48" rx="7" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1" />
-  <text x="613" y="426" text-anchor="middle" class="sans badge" fill="#c4b5fd">Layer 0</text>
-  <text x="613" y="443" text-anchor="middle" class="mono muted">INDEX + agent.md</text>
-
-  <line x1="672" y1="430" x2="684" y2="430" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-sky)" />
-
-  <rect x="686" y="406" width="114" height="48" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1" />
-  <text x="743" y="426" text-anchor="middle" class="sans badge" fill="#7dd3fc">Layer 1 trigger</text>
-  <text x="743" y="443" text-anchor="middle" class="mono muted">rules/00..09</text>
-
-  <line x1="800" y1="430" x2="812" y2="430" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-sky)" />
-
-  <rect x="814" y="406" width="126" height="48" rx="7" fill="#0f172a" stroke="#10b981" stroke-opacity="0.6" stroke-width="1" />
-  <text x="877" y="426" text-anchor="middle" class="sans badge" fill="#6ee7b7">Layer 2</text>
-  <text x="877" y="443" text-anchor="middle" class="mono muted">MEMORY / topics/</text>
-
-  <line x1="940" y1="430" x2="952" y2="430" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-sky)" />
-
-  <rect x="954" y="406" width="108" height="48" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1" />
-  <text x="1008" y="426" text-anchor="middle" class="sans badge" fill="#f8fafc">Follow links</text>
-  <text x="1008" y="443" text-anchor="middle" class="mono muted">[[wiki-links]]</text>
-
-  <!-- PATH B: Local Hybrid Search -->
-  <rect x="430" y="480" width="646" height="146" rx="9" fill="#17233b" stroke="#10b981" stroke-opacity="0.65" stroke-width="1.3" />
-  <text x="444" y="500" class="sans card-head" fill="#6ee7b7">PATH B · LOCAL HYBRID SEARCH <tspan class="mono" fill="#94a3b8">(extras/search/vault_search.py)</tspan></text>
-  <rect x="964" y="486" width="98" height="20" rx="10" fill="#022c22" stroke="#10b981" stroke-opacity="0.55" stroke-width="1" />
-  <text x="1013" y="500" text-anchor="middle" class="sans badge" fill="#6ee7b7">localhost only</text>
-
-  <!-- Step 1: Heading Chunks -->
-  <rect x="444" y="512" width="194" height="82" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.1" />
-  <text x="456" y="531" class="sans card-head" fill="#7dd3fc">1. HEADING CHUNKS</text>
-  <text x="456" y="552" class="sans body">Split<tspan dx="5" class="mono" fill="#e2e8f0">*.md</tspan><tspan dx="5">at</tspan><tspan dx="5" class="mono" fill="#e2e8f0"># / ## / ###</tspan></text>
-  <text x="456" y="572" class="mono muted">max 3000 chars + line #</text>
-
-  <line x1="638" y1="553" x2="653" y2="553" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
-
-  <!-- Step 2: BM25 Keyword Rank -->
-  <rect x="656" y="512" width="194" height="82" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="1.1" />
-  <text x="668" y="531" class="sans card-head" fill="#60a5fa">2. BM25 KEYWORD RANK</text>
-  <text x="668" y="552" class="sans body">Scores <tspan class="mono" fill="#e2e8f0">path + chunk text</tspan></text>
-  <text x="668" y="572" class="mono muted">→ top max(20, k) hits</text>
-
-  <line x1="850" y1="553" x2="865" y2="553" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
-
-  <!-- Step 3: Optional Ollama bge-m3 Rerank -->
-  <rect x="868" y="512" width="194" height="82" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.1" />
-  <text x="880" y="531" class="sans card-head" fill="#6ee7b7">3. OLLAMA bge-m3 RERANK</text>
-  <text x="880" y="552" class="sans body">Cosine sim → <tspan font-weight="700" fill="#f8fafc">RRF fusion</tspan></text>
-  <text x="880" y="572" class="mono muted">1/(60+rank) → top-k</text>
-
-  <text x="444" y="614" class="sans muted">Note: reranks keyword hits only; misses files sharing zero query words (<tspan class="mono">--no-embed</tspan> skips step 3)</text>
-
-  <!-- DASHED BOUNDARY BOX: NOT INCLUDED IN AI FOUNDATION -->
-  <rect x="430" y="638" width="646" height="80" rx="9" fill="#0f172a" stroke="#f43f5e" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4" />
-  <text x="444" y="658" class="sans card-head" fill="#fda4af">NOT INCLUDED IN AI FOUNDATION · GRAPH &amp; SCORING BOUNDARY</text>
-  <rect x="922" y="644" width="140" height="20" rx="10" fill="#4c0519" stroke="#f43f5e" stroke-opacity="0.6" stroke-width="1" />
-  <text x="992" y="658" text-anchor="middle" class="mono badge" fill="#fda4af">docs/memory-parity.md</text>
-
-  <text x="446" y="681" class="sans body">• Full-vault vector index (without keyword overlap)</text>
-  <text x="776" y="681" class="sans body">• <tspan class="mono" fill="#e2e8f0">[[wiki-link]]</tspan> graph expansion</text>
-  <text x="446" y="702" class="sans body">• Importance &amp; freshness weighting</text>
-  <text x="776" y="702" class="sans body">• Quality benchmark</text>
+  <g id="layer-bg">
+  <rect x="0" y="0" width="1120" height="760" fill="#faf7f2"/>
+  <rect x="14" y="14" width="1092" height="732" fill="url(#bp-dots)"/>
+  <path class="sk" d="M 13.3 14.4 Q 562.8 14.1 1112.2 13.8 M 1106.3 11.8 Q 1105.6 380.2 1105.8 748.6 M 1109.5 746 Q 561.5 745.8 13.5 746.3 M 13.8 747.7 Q 14.3 378.1 13.7 8.4" stroke="#1c1917" stroke-width="1.5"/>
+  </g>
+  <g id="layer-wires">
+  <path class="sk" d="M 350 160 Q 364 159.9 378 160" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 380.8 160 C 380.8 160.8, 380.1 162, 379.4 162.4 C 378.7 162.8, 377.3 162.8, 376.6 162.4 C 375.9 162, 375.3 160.8, 375.3 160 C 375.2 159.2, 375.9 157.9, 376.5 157.5 C 377.2 157.1, 378.7 157.2, 379.4 157.6 C 380.1 158, 380.8 159.2, 380.8 160 Z" fill="#1d4ed8"/>
+  <path class="sk" d="M 380.5 160 C 380.5 160.9, 380.1 162.2, 379.5 162.5 C 378.9 162.9, 377.4 162.5, 376.8 162.1 C 376.1 161.7, 375.5 160.8, 375.4 160 C 375.4 159.2, 375.8 157.8, 376.5 157.4 C 377.2 156.9, 378.9 156.9, 379.5 157.4 C 380.2 157.8, 380.5 159.1, 380.5 160 Z" stroke="#1d4ed8" stroke-width="1"/>
+  <path class="sk" d="M 350 246 Q 364 245.8 378 246" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 380.7 246 C 380.7 246.8, 380 248, 379.4 248.4 C 378.7 248.8, 377.3 248.7, 376.6 248.3 C 376 248, 375.3 246.8, 375.3 246 C 375.3 245.2, 375.9 244, 376.6 243.5 C 377.3 243.1, 378.7 243.1, 379.4 243.6 C 380.1 244, 380.7 245.2, 380.7 246 Z" fill="#1d4ed8"/>
+  <path class="sk" d="M 380.5 246 C 380.5 246.7, 380 247.9, 379.3 248.3 C 378.7 248.7, 377.3 248.9, 376.6 248.5 C 375.8 248.1, 375 246.8, 375 246 C 375 245.2, 375.9 244, 376.7 243.7 C 377.4 243.3, 378.6 243.4, 379.3 243.8 C 379.9 244.2, 380.5 245.3, 380.5 246 Z" stroke="#1d4ed8" stroke-width="1"/>
+  <path class="sk" d="M 350 418 Q 364 418.2 378 418" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 380.9 418 C 380.9 418.8, 380.2 420.1, 379.4 420.5 C 378.7 420.9, 377.3 420.9, 376.6 420.5 C 375.9 420.1, 375.2 418.8, 375.2 418 C 375.2 417.2, 375.9 416.1, 376.6 415.6 C 377.3 415.2, 378.7 415.2, 379.4 415.6 C 380.1 416, 380.8 417.2, 380.9 418 Z" fill="#1d4ed8"/>
+  <path class="sk" d="M 381.1 418 C 381.1 418.9, 380.3 420.3, 379.6 420.7 C 378.8 421.1, 377.3 420.8, 376.6 420.4 C 375.9 419.9, 375.4 418.8, 375.3 418 C 375.3 417.2, 375.8 415.7, 376.4 415.3 C 377.1 414.9, 378.7 415.1, 379.4 415.5 C 380.2 416, 381 417.1, 381.1 418 Z" stroke="#1d4ed8" stroke-width="1"/>
+  <path class="sk" d="M 350 504 Q 364 504.3 378 504" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 380.7 504 C 380.7 504.8, 380.1 506.1, 379.4 506.5 C 378.7 506.9, 377.3 506.9, 376.6 506.5 C 375.9 506.1, 375.1 504.8, 375.1 504 C 375.1 503.2, 375.9 502, 376.6 501.6 C 377.3 501.2, 378.7 501.2, 379.4 501.6 C 380 502.1, 380.7 503.2, 380.7 504 Z" fill="#1d4ed8"/>
+  <path class="sk" d="M 380.5 504 C 380.5 504.7, 379.9 505.7, 379.2 506.1 C 378.6 506.5, 377.3 506.7, 376.6 506.4 C 376 506, 375.1 504.8, 375.1 504 C 375.1 503.2, 375.9 501.9, 376.6 501.6 C 377.3 501.2, 378.6 501.4, 379.3 501.8 C 379.9 502.2, 380.5 503.3, 380.5 504 Z" stroke="#1d4ed8" stroke-width="1"/>
+  <path class="sk" d="M 350 590 Q 364 589.6 378 590" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 380.8 590 C 380.8 590.8, 380.1 592.1, 379.4 592.5 C 378.7 592.9, 377.3 592.8, 376.6 592.4 C 375.9 592, 375.3 590.8, 375.3 590 C 375.3 589.2, 375.9 588, 376.6 587.6 C 377.3 587.2, 378.7 587.2, 379.4 587.6 C 380.1 588, 380.8 589.2, 380.8 590 Z" fill="#1d4ed8"/>
+  <path class="sk" d="M 380.8 590 C 380.8 590.8, 380.1 592, 379.4 592.4 C 378.7 592.8, 377.3 592.8, 376.6 592.4 C 375.9 592, 375.2 590.8, 375.2 590 C 375.1 589.2, 375.8 587.9, 376.6 587.5 C 377.3 587.1, 378.8 587, 379.5 587.4 C 380.2 587.8, 380.8 589.2, 380.8 590 Z" stroke="#1d4ed8" stroke-width="1"/>
+  <path class="sk" d="M 378 160 Q 378.6 375 378 590" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path class="sk" d="M 378 204 Q 401 203.6 424 204" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 380.7 204 C 380.7 204.8, 380 205.9, 379.3 206.3 C 378.7 206.7, 377.4 206.7, 376.6 206.3 C 375.9 206, 375.1 204.8, 375.1 204 C 375.1 203.2, 375.8 201.9, 376.5 201.5 C 377.3 201.1, 378.7 201.1, 379.4 201.6 C 380.1 202, 380.7 203.2, 380.7 204 Z" fill="#1d4ed8"/>
+  <path class="sk" d="M 380.8 204 C 380.8 204.8, 380.1 206, 379.4 206.4 C 378.7 206.8, 377.2 206.9, 376.5 206.5 C 375.9 206.1, 375.3 204.9, 375.3 204 C 375.3 203.1, 375.8 201.8, 376.5 201.4 C 377.2 201, 378.6 201.4, 379.3 201.8 C 380 202.2, 380.8 203.2, 380.8 204 Z" stroke="#1d4ed8" stroke-width="1"/>
+  <path class="sk" d="M 416.6 207.9 Q 420.3 206 424 204 M 416.2 200 Q 420.1 202 424 204" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 350 676 Q 374 676.1 398 676 Q 398.9 544 398 412 Q 411 411.7 424 412" stroke="#15803d" stroke-width="1.7"/>
+  <path class="sk" d="M 416.6 416.2 Q 420.3 414.1 424 412 M 416.6 407.9 Q 420.3 409.9 424 412" stroke="#15803d" stroke-width="1.7"/>
+  <path class="sk" d="M 378 540 Q 401 539.3 424 540" stroke="#57534e" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M 380.8 540 C 380.8 540.8, 380.1 542, 379.4 542.4 C 378.7 542.8, 377.3 542.9, 376.6 542.5 C 375.9 542.1, 375.2 540.8, 375.2 540 C 375.2 539.2, 375.9 537.9, 376.6 537.5 C 377.3 537.1, 378.7 537.1, 379.4 537.5 C 380.1 538, 380.8 539.2, 380.8 540 Z" fill="#57534e"/>
+  <path class="sk" d="M 380.5 540 C 380.5 540.9, 380.2 542.3, 379.5 542.6 C 378.9 543, 377.4 542.8, 376.6 542.4 C 375.9 541.9, 375.2 540.7, 375.2 540 C 375.2 539.3, 376 538.3, 376.8 537.9 C 377.5 537.4, 378.9 537, 379.5 537.3 C 380.2 537.7, 380.5 539.1, 380.5 540 Z" stroke="#57534e" stroke-width="1"/>
+  <path class="sk" d="M 416.6 544 Q 420.3 542 424 540 M 416.5 535.9 Q 420.2 538 424 540" stroke="#57534e" stroke-width="1.7"/>
+  <path class="sk" d="M 728 220 Q 743 219.5 758 220" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 750.8 224.3 Q 754.4 222.1 758 220 M 750.4 216.3 Q 754.2 218.2 758 220" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 546 416 Q 554 416.2 562 416" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 554.1 420 Q 558.1 418 562 416 M 554.5 412 Q 558.3 414 562 416" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 676 416 Q 684 416 692 416" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 684.8 419.8 Q 688.4 417.9 692 416 M 684.2 412.1 Q 688.1 414 692 416" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 808 416 Q 816 416.1 824 416" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 816.8 420.1 Q 820.4 418 824 416 M 816.9 411.8 Q 820.4 413.9 824 416" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 938 416 Q 946 415.7 954 416" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 946.4 419.9 Q 950.2 417.9 954 416 M 946.8 412.2 Q 950.4 414.1 954 416" stroke="#1d4ed8" stroke-width="1.7"/>
+  <path class="sk" d="M 636 539 Q 646 538.7 656 539" stroke="#15803d" stroke-width="1.7"/>
+  <path class="sk" d="M 648.7 542.9 Q 652.3 540.9 656 539 M 648.4 535.2 Q 652.2 537.1 656 539" stroke="#15803d" stroke-width="1.7"/>
+  <path class="sk" d="M 854 539 Q 864 538.9 874 539" stroke="#15803d" stroke-width="1.7"/>
+  <path class="sk" d="M 866.3 543.1 Q 870.2 541.1 874 539 M 866.3 535.2 Q 870.2 537.1 874 539" stroke="#15803d" stroke-width="1.7"/>
+  </g>
+  <g id="layer-nodes">
+  <path class="sk" d="M 32 53.2 Q 184.8 53.8 337.5 53.3 T 643 53.2" stroke="#1d4ed8" stroke-width="2.1"/>
+  <path class="sk" d="M 34 55 Q 337.5 55.7 641 55.5" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path d="M 928 30 Q 1012 30.4 1096 30 Q 1095.6 45 1096 60 Q 1012 59.3 928 60 Q 928.3 45 928 30 Z" fill="#e6e0d4"/>
+  <path d="M 924 26 Q 1008 26.4 1092 26 Q 1091.8 41 1092 56 Q 1008 55.7 924 56 Q 923.7 41 924 26 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 921.6 26.4 Q 1007.4 26.2 1093.2 25.8 M 1092.4 23.7 Q 1092.7 41.1 1092.3 58.5 M 1095.2 56.1 Q 1009.3 55.5 923.5 55.7 M 923.6 56.1 Q 923.2 40.4 923.8 24.7" stroke="#57534e" stroke-width="1.3"/>
+  <path class="sk" d="M 922.3 26.4 Q 1007.2 26 1092.2 25.6 M 1091.2 25.5 Q 1091.2 41 1091.4 56.5 M 1091.8 55.9 Q 1007.4 56.2 923 55.9 M 923.9 56.9 Q 923.3 40.8 923.6 24.8" stroke="#57534e" stroke-width="0.7"/>
+  <path class="sk" d="M 36 112.5 Q 79.5 112.5 123 112 T 210 112.3" stroke="#1d4ed8" stroke-width="1.5"/>
+  <path class="sk" d="M 38 114.7 Q 123 114.3 208 114.6" stroke="#1d4ed8" stroke-width="0.8"/>
+  <path d="M 40 141 Q 41.9 134.5 44 128 Q 84 128.4 124 128 Q 129.1 134.4 134 141 Q 244 141.6 354 141 Q 354.2 171.5 354 202 Q 197 202.3 40 202 Q 39.8 171.5 40 141 Z" fill="#e6e0d4"/>
+  <path d="M 36 137 Q 38.1 130.5 40 124 Q 80 124.2 120 124 Q 124.9 130.6 130 137 Q 240 137.6 350 137 Q 350 167.5 350 198 Q 193 197.6 36 198 Q 35.5 167.5 36 137 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 36.3 136.8 Q 38 130.5 39.9 124.1 Q 79.9 123.3 120 124 Q 125 130.5 129.9 136.9 Q 240.1 137.5 350.3 136.6 Q 349.5 167.4 349.6 198.1 Q 192.6 198.7 35.7 197.8 Q 36.6 167.3 36.3 136.8 Z" stroke="#1d4ed8" stroke-width="1.6"/>
+  <path class="sk" d="M 36.7 137.6 Q 38.2 130.7 39.5 123.7 Q 79.4 124.7 119.4 124.4 Q 125 130.4 130.4 136.6 Q 240.6 136.3 350.8 137.4 Q 350.9 167.6 350.4 197.9 Q 193.5 197.3 36.6 198.1 Q 36.4 167.8 36.7 137.6 Z" stroke="#1d4ed8" stroke-width="0.9"/>
+  <path class="sk" d="M 38.9 138 Q 83.5 138.3 128 138" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 279.2 136 Q 308.6 136 338 136 Q 337.9 145.5 338 155 Q 308.6 155.5 279.2 155 Q 279.3 145.5 279.2 136 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 277.8 136.3 Q 308.3 136.3 338.8 136.2 M 338.2 135.4 Q 338 146.4 337.7 157.3 M 338.8 154.6 Q 308.4 154.8 278 154.7 M 278.8 156.1 Q 278.8 145.3 279 134.5" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path d="M 40 227 Q 41.9 220.5 44 214 Q 84 214.3 124 214 Q 129.1 220.4 134 227 Q 244 227.4 354 227 Q 354.2 257.5 354 288 Q 197 288.5 40 288 Q 40.1 257.5 40 227 Z" fill="#e6e0d4"/>
+  <path d="M 36 223 Q 38 216.5 40 210 Q 80 210.6 120 210 Q 125.1 216.5 130 223 Q 240 222.5 350 223 Q 349.6 253.5 350 284 Q 193 284.3 36 284 Q 36.1 253.5 36 223 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 36.1 223.4 Q 38 216.8 40.1 210.2 Q 79.9 210.2 119.7 210.2 Q 124.8 216.8 130 223.2 Q 240 223.7 350.1 222.7 Q 349.8 253.4 349.9 284.1 Q 192.8 283.7 35.8 283.9 Q 36.5 253.6 36.1 223.4 Z" stroke="#1c1917" stroke-width="1.6"/>
+  <path class="sk" d="M 36.6 223.1 Q 37.9 216.4 39.2 209.7 Q 79.4 210.3 119.6 210.2 Q 124.8 216.2 129.8 222.4 Q 240 222.3 350.3 222.9 Q 349.7 253.8 350 284.6 Q 193.2 283.3 36.5 283.4 Q 36.9 253.3 36.6 223.1 Z" stroke="#1c1917" stroke-width="0.9"/>
+  <path class="sk" d="M 38.9 224.1 Q 83.6 223.5 128.3 223.7" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 279.2 222 Q 308.6 222.1 338 222 Q 337.8 231.5 338 241 Q 308.6 240.4 279.2 241 Q 279.1 231.5 279.2 222 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 278.3 221.7 Q 308.9 221.5 339.5 222.1 M 338 220.3 Q 338.3 231.1 338.4 241.8 M 338.7 241.4 Q 308.3 241.2 278 241.3 M 279.1 242.1 Q 278.8 231 279.1 219.8" stroke="#1c1917" stroke-width="1.2"/>
+  <path d="M 36 296 Q 193 295.3 350 296 Q 350.6 333 350 370 Q 193 369.4 36 370 Q 36.4 333 36 296 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 35 295.9 Q 192.6 295.9 350.3 296.4 M 349.7 294.7 Q 349.5 332.8 349.7 371 M 351 369.7 Q 192.6 371 34.3 370.4 M 35.7 371.1 Q 35.8 333 36.4 294.9" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M 253.6 308 Q 295.8 307.6 338 308 Q 337.9 317.5 338 327 Q 295.8 327.8 253.6 327 Q 253.6 317.5 253.6 308 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 253.4 308 Q 296.2 308.7 338.9 307.7 M 338.1 307.1 Q 338.2 317.3 338.4 327.5 M 338.4 326.6 Q 295.7 326.4 253 326.9 M 253.4 328 Q 253 317.8 253.2 307.6" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M 40 399 Q 41.9 392.5 44 386 Q 84 386.7 124 386 Q 129 392.5 134 399 Q 244 399.6 354 399 Q 354.5 429.5 354 460 Q 197 459.8 40 460 Q 40 429.5 40 399 Z" fill="#e6e0d4"/>
+  <path d="M 36 395 Q 37.9 388.5 40 382 Q 80 382.3 120 382 Q 125.1 388.4 130 395 Q 240 395.2 350 395 Q 349.8 425.5 350 456 Q 193 456.5 36 456 Q 36.1 425.5 36 395 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 35.8 395.3 Q 38.1 388.6 40.3 381.8 Q 80.3 381.2 120.3 381.9 Q 125.2 388.4 130 395.1 Q 240.1 395.8 350.2 395.1 Q 350.7 425.5 350.4 455.8 Q 193.3 455.1 36.3 455.7 Q 36.3 425.5 35.8 395.3 Z" stroke="#15803d" stroke-width="1.6"/>
+  <path class="sk" d="M 35.9 395 Q 38 388.3 40.1 381.7 Q 79.9 381.3 119.7 382.3 Q 125.1 388.3 130.3 394.4 Q 240 395.2 349.7 395 Q 350 425.2 350.6 455.3 Q 193.6 456.4 36.5 456.4 Q 36.3 425.7 35.9 395 Z" stroke="#15803d" stroke-width="0.9"/>
+  <path class="sk" d="M 38.9 396.2 Q 83.3 395.7 127.7 395.8" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 266.4 394 Q 302.2 394.3 338 394 Q 337.9 403.5 338 413 Q 302.2 412.3 266.4 413 Q 266.4 403.5 266.4 394 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 265.6 394.1 Q 302.6 394.3 339.6 394 M 338.2 392.5 Q 337.7 402.9 337.8 413.3 M 338.6 412.6 Q 302 413.3 265.4 413.2 M 266.3 413.8 Q 266.6 403.1 266.2 392.4" stroke="#15803d" stroke-width="1.2"/>
+  <path d="M 40 485 Q 41.9 478.5 44 472 Q 84 472 124 472 Q 129.1 478.4 134 485 Q 244 484.5 354 485 Q 354.2 515.5 354 546 Q 197 546 40 546 Q 40.1 515.5 40 485 Z" fill="#e6e0d4"/>
+  <path d="M 36 481 Q 38 474.5 40 468 Q 80 468.2 120 468 Q 125.1 474.4 130 481 Q 240 480.6 350 481 Q 350.3 511.5 350 542 Q 193 542.5 36 542 Q 35.7 511.5 36 481 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 35.7 481.2 Q 37.8 474.7 40 468.2 Q 80.1 467.7 120.2 468 Q 125.2 474.6 130.4 481 Q 240.1 481.4 349.9 481.2 Q 349.3 511.6 349.8 541.9 Q 193 542.8 36.1 542.1 Q 35.3 511.7 35.7 481.2 Z" stroke="#1d4ed8" stroke-width="1.6"/>
+  <path class="sk" d="M 36.3 481.5 Q 38.4 474.5 40.5 467.5 Q 80.6 467.5 120.7 467.4 Q 125.3 474.1 129.6 481 Q 239.7 481.4 349.9 480.9 Q 349.3 511.4 349.5 541.8 Q 192.9 542.5 36.3 542.8 Q 36.9 512.1 36.3 481.5 Z" stroke="#1d4ed8" stroke-width="0.9"/>
+  <path class="sk" d="M 38.8 481.9 Q 83.5 482.1 128.1 482.3" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 279.2 480 Q 308.6 479.5 338 480 Q 337.8 489.5 338 499 Q 308.6 499.3 279.2 499 Q 279.1 489.5 279.2 480 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 278 479.8 Q 308.3 479.1 338.6 479.9 M 337.8 479.9 Q 338 490.1 337.9 500.2 M 339.2 498.7 Q 308.3 499.6 277.4 499.1 M 279.6 500.7 Q 279.5 489.7 278.9 478.7" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path d="M 40 571 Q 42 564.5 44 558 Q 84 557.9 124 558 Q 129.1 564.4 134 571 Q 244 571.7 354 571 Q 353.4 601.5 354 632 Q 197 632.4 40 632 Q 40.1 601.5 40 571 Z" fill="#e6e0d4"/>
+  <path d="M 36 567 Q 38 560.5 40 554 Q 80 554.4 120 554 Q 125 560.5 130 567 Q 240 567.4 350 567 Q 349.7 597.5 350 628 Q 193 627.4 36 628 Q 36.1 597.5 36 567 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 35.9 567.1 Q 37.8 560.4 39.6 553.7 Q 79.7 553.2 119.7 553.9 Q 124.7 560.6 129.6 567.3 Q 239.8 567.4 349.9 566.6 Q 350.4 597.4 349.7 628.3 Q 192.8 628.3 35.8 628 Q 36.1 597.5 35.9 567.1 Z" stroke="#1c1917" stroke-width="1.6"/>
+  <path class="sk" d="M 36.2 567.4 Q 38 560.7 39.9 553.9 Q 80.3 554.1 120.8 554 Q 125.6 560.9 130.5 567.6 Q 240.5 567.5 350.4 566.9 Q 349.8 597.7 350 628.4 Q 192.8 627.7 35.6 628.2 Q 35.5 597.8 36.2 567.4 Z" stroke="#1c1917" stroke-width="0.9"/>
+  <path class="sk" d="M 38.7 568 Q 83.5 568.4 128.3 568.1" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 285.6 566 Q 311.8 566.1 338 566 Q 337.9 575.5 338 585 Q 311.8 585.5 285.6 585 Q 285.7 575.5 285.6 566 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 285.3 566.4 Q 312 566.9 338.7 565.6 M 337.7 565.9 Q 337.5 575.7 337.7 585.6 M 338.7 585.4 Q 311.8 585.9 284.9 585.2 M 285.6 585.1 Q 285.8 574.8 285.6 564.6" stroke="#1c1917" stroke-width="1.2"/>
+  <path d="M 40 657 Q 42 650.5 44 644 Q 84 643.6 124 644 Q 128.9 650.6 134 657 Q 244 657.1 354 657 Q 353.4 687.5 354 718 Q 197 717.7 40 718 Q 40.6 687.5 40 657 Z" fill="#e6e0d4"/>
+  <path d="M 36 653 Q 37.9 646.5 40 640 Q 80 639.5 120 640 Q 125 646.5 130 653 Q 240 652.8 350 653 Q 350.4 683.5 350 714 Q 193 714.3 36 714 Q 35.6 683.5 36 653 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 35.9 653.2 Q 37.9 646.5 39.9 639.7 Q 80.1 640.3 120.4 640 Q 125.4 646.4 130.2 653 Q 240.1 652.3 350 652.8 Q 349.6 683.6 349.9 714.4 Q 193 714.3 36 713.7 Q 36.5 683.4 35.9 653.2 Z" stroke="#1d4ed8" stroke-width="1.6"/>
+  <path class="sk" d="M 36.5 652.5 Q 38 646.3 39.2 640 Q 79.3 639.3 119.3 640.1 Q 124.9 646.4 130.4 652.8 Q 240.1 652.7 349.7 652.4 Q 350.6 683.5 350.7 714.6 Q 193.5 714.9 36.4 714.2 Q 36.2 683.4 36.5 652.5 Z" stroke="#1d4ed8" stroke-width="0.9"/>
+  <path class="sk" d="M 39 654.2 Q 83.6 654.7 128.3 654.3" stroke="#e6e0d4" stroke-width="1.2"/>
+  <path d="M 279.2 652 Q 308.6 652.3 338 652 Q 338.2 661.5 338 671 Q 308.6 670.6 279.2 671 Q 279.4 661.5 279.2 652 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 279.1 651.9 Q 309.2 651.9 339.4 652 M 338.3 651.7 Q 338.3 662.4 337.9 673.1 M 339.4 670.8 Q 309.1 670.6 278.8 671.3 M 279.2 671.9 Q 279.6 661.5 279.5 651.2" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path class="sk" d="M 424 112.9 Q 495.5 111.7 567 112.4 T 710 113" stroke="#1d4ed8" stroke-width="1.5"/>
+  <path class="sk" d="M 426 115 Q 567 113.5 708 114.8" stroke="#1d4ed8" stroke-width="0.8"/>
+  <path d="M 428 128 Q 580 127.8 732 128 Q 731.8 224 732 320 Q 580 320.8 428 320 Q 428.9 224 428 128 Z" fill="#e6e0d4"/>
+  <path d="M 424 124 Q 576 124.6 728 124 Q 728.6 220 728 316 Q 576 316.1 424 316 Q 424.4 220 424 124 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 422.6 123.8 Q 577.1 124.6 731.6 123.9 M 728.4 121.2 Q 728 220.5 727.8 319.7 M 731.3 316.2 Q 577 315.3 422.7 316.1 M 423.6 316.5 Q 424.6 219.6 423.8 122.8" stroke="#1c1917" stroke-width="1.6"/>
+  <path class="sk" d="M 422.9 124.7 Q 576.4 124.6 729.8 123.7 M 727.7 124.3 Q 727.8 220.1 728.9 315.9 M 728.3 315.5 Q 576 316.6 423.8 316.5 M 423.2 317 Q 424.9 220.4 424.6 123.8" stroke="#1c1917" stroke-width="0.9"/>
+  <path d="M 438 196 Q 576 195.7 714 196 Q 714.6 249 714 302 Q 576 301.3 438 302 Q 438.2 249 438 196 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 437 196.1 Q 576.1 196.8 715.1 196.1 M 714.3 195.3 Q 714 248.7 714 302.2 M 715.2 302 Q 576 302.5 436.8 301.7 M 437.6 303.2 Q 438.2 249.5 437.6 195.8" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <path d="M 762 128 Q 926 127.3 1090 128 Q 1089.7 224 1090 320 Q 926 320.8 762 320 Q 762.5 224 762 128 Z" fill="#e6e0d4"/>
+  <path d="M 758 124 Q 922 124.1 1086 124 Q 1086.1 220 1086 316 Q 922 316.2 758 316 Q 757.2 220 758 124 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 756.9 123.9 Q 921.8 125 1086.6 124.3 M 1085.7 120.6 Q 1085.6 218.3 1085.7 316 M 1086.3 315.9 Q 920.6 316.1 755 316.1 M 757.6 316.6 Q 758.8 219.9 758.1 123.1" stroke="#15803d" stroke-width="1.6"/>
+  <path class="sk" d="M 757.2 123.2 Q 921.9 123.1 1086.7 123.2 M 1086.2 123.5 Q 1085.7 219.8 1086.4 316 M 1086.5 316.4 Q 921.8 315.4 757.2 316.1 M 758.3 316.5 Q 757.8 219.4 757.5 122.2" stroke="#15803d" stroke-width="0.9"/>
+  <path d="M 772 160 Q 922 160.4 1072 160 Q 1072.2 192 1072 224 Q 922 224.5 772 224 Q 772.4 192 772 160 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 769.1 159.6 Q 922 160 1074.8 160.4 M 1072.4 158.7 Q 1072.9 191.3 1071.7 223.9 M 1072.1 223.7 Q 920.7 224.8 769.3 224 M 771.7 225.6 Q 771.9 192.8 771.7 160.1" stroke="#1d4ed8" stroke-width="1.3"/>
+  <path d="M 772 234 Q 922 234.5 1072 234 Q 1071.6 268 1072 302 Q 922 301.6 772 302 Q 772.2 268 772 234 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 768.8 233.8 Q 921.9 233.5 1075.1 234.3 M 1072.4 231.9 Q 1072.9 268.4 1071.7 304.9 M 1073.1 302.2 Q 922 301.7 770.9 302.3 M 772 303 Q 772.2 268.1 772.1 233.3" stroke="#15803d" stroke-width="1.3"/>
+  <path d="M 977.6 240 Q 1019.8 239.8 1062 240 Q 1061.8 249.5 1062 259 Q 1019.8 259.7 977.6 259 Q 977.4 249.5 977.6 240 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 976.9 240 Q 1020.3 240.1 1063.7 239.9 M 1062 238.1 Q 1062 249.2 1062.3 260.2 M 1063.5 259 Q 1020.1 258.3 976.7 258.6 M 977.8 259.8 Q 977.7 249.1 977.7 238.3" stroke="#15803d" stroke-width="1.2"/>
+  <path class="sk" d="M 424 348.4 Q 490.2 347.5 556.5 348.5 T 689 348" stroke="#1d4ed8" stroke-width="1.5"/>
+  <path class="sk" d="M 426 350.8 Q 556.5 351.2 687 350.6" stroke="#1d4ed8" stroke-width="0.8"/>
+  <path d="M 424 362 Q 755 362.4 1086 362 Q 1086 408 1086 454 Q 755 453.7 424 454 Q 424.4 408 424 362 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 422.6 362 Q 755.5 361.5 1088.4 361.6 M 1085.6 358.6 Q 1086.4 406.8 1085.6 455 M 1086.4 454.4 Q 753.7 455 421.1 454.1 M 424.3 454.5 Q 423.9 407.7 424 360.9" stroke="#1c1917" stroke-width="1.4"/>
+  <path class="sk" d="M 423.3 362.8 Q 755.3 363.4 1087.3 362.6 M 1086 360.9 Q 1086.3 407.7 1085.3 454.5 M 1086.2 454.1 Q 754.6 452.9 423 453.2 M 424.2 455.1 Q 424.1 407.9 423.1 360.8" stroke="#1c1917" stroke-width="0.8"/>
+  <path d="M 438 392 Q 492 391.9 546 392 Q 545.5 416 546 440 Q 492 440 438 440 Q 438.5 416 438 392 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 434.4 392.3 Q 491.3 391.3 548.2 391.9 M 546.3 391.3 Q 545.4 416.1 546.1 441 M 547.1 440 Q 491.3 440.3 435.6 439.6 M 438.3 443.2 Q 438.6 416 437.7 388.8" stroke="#57534e" stroke-width="1.2"/>
+  <path d="M 562 392 Q 619 391.6 676 392 Q 675.5 416 676 440 Q 619 440.6 562 440 Q 561.7 416 562 392 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 560.2 391.6 Q 619.4 390.9 678.7 392 M 675.7 390.1 Q 676 415.7 675.8 441.3 M 676.6 439.8 Q 618.2 439.6 559.7 440.4 M 562.4 441.2 Q 561.9 415.1 562.3 389" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path d="M 692 392 Q 750 391.9 808 392 Q 808.2 416 808 440 Q 750 440.1 692 440 Q 691.8 416 692 392 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 691.4 392.1 Q 750.6 391.7 809.7 391.9 M 807.9 391.7 Q 807.9 417.5 808.4 443.4 M 811.4 439.7 Q 750.8 439.2 690.3 439.8 M 691.9 442.6 Q 691.9 415.8 691.9 389.1" stroke="#1d4ed8" stroke-width="1.2"/>
+  <path d="M 824 392 Q 881 392.4 938 392 Q 937.9 416 938 440 Q 881 439.7 824 440 Q 824.1 416 824 392 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 823.1 391.6 Q 881.2 392 939.3 391.7 M 937.6 389.9 Q 937.9 415.4 938.2 440.8 M 939.4 439.8 Q 880.7 440.7 822.1 440.1 M 823.6 443.3 Q 824.7 416.5 824.3 389.8" stroke="#15803d" stroke-width="1.2"/>
+  <path d="M 954 392 Q 1012 391.5 1070 392 Q 1070.2 416 1070 440 Q 1012 440.7 954 440 Q 954.4 416 954 392 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 953.2 391.9 Q 1012.6 391.9 1071.9 392 M 1070.3 390.1 Q 1069.9 416 1069.7 441.8 M 1071.1 440.3 Q 1010.8 440.3 950.6 439.9 M 953.8 442.1 Q 954.5 415.3 954.1 388.6" stroke="#1c1917" stroke-width="1.2"/>
+  <path d="M 428 470 Q 759 470.4 1090 470 Q 1089.9 543 1090 616 Q 759 616 428 616 Q 427.2 543 428 470 Z" fill="#e6e0d4"/>
+  <path d="M 424 466 Q 755 466.4 1086 466 Q 1085.4 539 1086 612 Q 755 612.6 424 612 Q 424.2 539 424 466 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 422.9 465.7 Q 756.4 465.6 1089.8 465.8 M 1085.6 464.3 Q 1085.1 539 1086 613.7 M 1087.8 611.9 Q 754.5 612.6 421.2 612.3 M 423.7 613.7 Q 423.5 538.4 424.1 463.2" stroke="#15803d" stroke-width="1.5"/>
+  <path class="sk" d="M 422.7 466.4 Q 755.2 466.6 1087.7 466.4 M 1085.2 465.1 Q 1085.9 538.6 1086 612.2 M 1087.6 612 Q 755 612.6 422.4 612.7 M 424.3 612.9 Q 424.4 539.3 424.1 465.6" stroke="#15803d" stroke-width="0.8"/>
+  <path d="M 968.4 471 Q 1020.2 470.8 1072 471 Q 1072.2 480.5 1072 490 Q 1020.2 490.2 968.4 490 Q 968.5 480.5 968.4 471 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 967.8 470.7 Q 1020.1 471.9 1072.5 471.2 M 1071.7 469.5 Q 1072 479.9 1072.3 490.3 M 1073.4 490.4 Q 1020.6 490.5 967.8 490.1 M 968.6 490.5 Q 968.1 480.6 968 470.7" stroke="#15803d" stroke-width="1.2"/>
+  <path d="M 438 498 Q 537 498.7 636 498 Q 636.2 539 636 580 Q 537 579.2 438 580 Q 438.6 539 438 498 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 436.1 498.2 Q 537.4 498.6 638.7 497.8 M 635.7 496.6 Q 636.1 539.9 635.8 583.2 M 636.2 580 Q 536 579.3 435.9 579.7 M 438.4 581.7 Q 438.5 538.5 438.1 495.3" stroke="#1d4ed8" stroke-width="1.3"/>
+  <path d="M 656 498 Q 755 497.4 854 498 Q 854.6 539 854 580 Q 755 580.6 656 580 Q 656.7 539 656 498 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 654.3 497.8 Q 754.4 497.3 854.5 498.2 M 854.3 496.1 Q 853.1 538.8 853.6 581.6 M 856 580 Q 755.7 580.9 655.4 579.9 M 656 581.6 Q 655.2 538.9 656.1 496.2" stroke="#1d4ed8" stroke-width="1.3"/>
+  <path d="M 874 498 Q 973 498.8 1072 498 Q 1072.6 539 1072 580 Q 973 579.6 874 580 Q 873.4 539 874 498 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 872.1 497.8 Q 972.6 498.5 1073.1 497.6 M 1071.6 495.9 Q 1072.5 539.2 1071.7 582.5 M 1073.3 579.7 Q 972.8 579.2 872.3 580.3 M 874 581.4 Q 873.2 538 874.2 494.6" stroke="#15803d" stroke-width="1.3"/>
+  <path d="M 424 624 Q 755 624.8 1086 624 Q 1086.4 673 1086 722 Q 755 721.9 424 722 Q 423.7 673 424 624 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 422.7 624.2 Q 755.3 623.5 1087.8 623.6 M 1086.3 623.1 Q 1085 672.9 1085.8 722.8 M 1086.7 721.7 Q 755 722.1 423.2 721.7 M 424.4 722.2 Q 423.6 672.1 424.2 622.1" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <path d="M 923.6 631 Q 997.8 630.5 1072 631 Q 1072 640.5 1072 650 Q 997.8 649.7 923.6 650 Q 923.6 640.5 923.6 631 Z" fill="#faf7f2"/>
+  <path class="sk" d="M 923.4 630.9 Q 998.6 630.2 1073.9 631.3 M 1071.9 629.1 Q 1071.7 640.5 1071.9 651.8 M 1072.2 650.3 Q 997.4 650.4 922.6 650.1 M 923.3 652.2 Q 923.4 641.5 923.9 630.9" stroke="#b91c1c" stroke-width="1.2"/>
+  </g>
+  <g id="layer-labels">
+  <text class="s" x="32" y="46" font-size="22" font-weight="700" fill="#1c1917">AI Foundation — Context-Based Indexing &amp; Search</text>
+  <text class="m" x="32" y="74" font-size="12.2" fill="#57534e">context folders -&gt; frontmatter indexes, BM25 + bge-m3 RRF &amp; graph boundary</text>
+  <text class="m" x="1008" y="45" font-size="10.8" font-weight="700" text-anchor="middle" fill="#1c1917">extras/ + Layer 0-2</text>
+  <text class="m" x="36" y="108" font-size="11.5" font-weight="700" fill="#1c1917">1. CONTEXT-LAYERED VAULT</text>
+  <text class="m" x="350" y="108" font-size="10.5" text-anchor="end" fill="#57534e">&lt;your vault&gt;/</text>
+  <text class="m" x="50" y="150" font-size="12.5" font-weight="700" fill="#1d4ed8">rules/</text>
+  <text class="m" x="308.6" y="149" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">L0 / L1</text>
+  <text class="m" x="50" y="171" font-size="10.5" fill="#1c1917">INDEX.md, 00..09-*.md</text>
+  <text class="s" x="50" y="188" font-size="10.2" fill="#57534e">Layer 0 always · Layer 1 on trigger</text>
+  <text class="m" x="50" y="236" font-size="12.5" font-weight="700" fill="#1c1917">agents/</text>
+  <text class="m" x="308.6" y="235" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1c1917">Layer 0</text>
+  <text class="m" x="50" y="257" font-size="10.5" fill="#1c1917">agents/&lt;role&gt;/agent.md</text>
+  <text class="s" x="50" y="274" font-size="10.2" fill="#57534e">Core + optional role definitions</text>
+  <text class="m" x="50" y="322" font-size="12.5" font-weight="700" fill="#b91c1c">working/current.md</text>
+  <text class="m" x="295.8" y="321" font-size="9.8" font-weight="700" text-anchor="middle" fill="#b91c1c">not indexed</text>
+  <text class="s" x="50" y="343" font-size="10.5" fill="#1c1917">Live round state only</text>
+  <text class="s" x="50" y="360" font-size="10.2" fill="#57534e">Excluded from index builder</text>
+  <text class="m" x="50" y="408" font-size="12.5" font-weight="700" fill="#15803d">semantic/</text>
+  <text class="m" x="302.2" y="407" font-size="9.8" font-weight="700" text-anchor="middle" fill="#15803d">permanent</text>
+  <text class="m" x="50" y="429" font-size="10.5" fill="#1c1917">decisions.md, projects/*.md</text>
+  <text class="s" x="50" y="446" font-size="10.2" fill="#57534e">Lasting facts &amp; project cards</text>
+  <text class="m" x="50" y="494" font-size="12.5" font-weight="700" fill="#1d4ed8">episodic/</text>
+  <text class="m" x="308.6" y="493" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">by date</text>
+  <text class="m" x="50" y="515" font-size="10.5" fill="#1c1917">YYYY-MM-DD-*.md</text>
+  <text class="s" x="50" y="532" font-size="10.2" fill="#57534e">Events &amp; compacted summaries</text>
+  <text class="m" x="50" y="580" font-size="12.5" font-weight="700" fill="#1c1917">procedural/</text>
+  <text class="m" x="311.8" y="579" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1c1917">how-to</text>
+  <text class="m" x="50" y="601" font-size="10.5" fill="#1c1917">&lt;verb-object&gt;.md</text>
+  <text class="s" x="50" y="618" font-size="10.2" fill="#57534e">How-to checklists &amp; steps</text>
+  <text class="m" x="50" y="666" font-size="11.2" font-weight="700" fill="#1d4ed8">topics/index.md &amp; MEMORY.md</text>
+  <text class="m" x="308.6" y="665" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">Layer 2</text>
+  <text class="s" x="50" y="687" font-size="10.5" fill="#1c1917">Generated [[wiki-link]] maps</text>
+  <text class="s" x="50" y="704" font-size="10.2" fill="#57534e">On-demand navigation directories</text>
+  <text class="m" x="424" y="108" font-size="11.5" font-weight="700" fill="#1c1917">2. CONTEXT -&gt; INDEXING: build_indexes.py</text>
+  <text class="m" x="1086" y="108" font-size="10.2" text-anchor="end" fill="#57534e">extras/scripts/build_indexes.py</text>
+  <text class="m" x="438" y="144" font-size="10.2" font-weight="700" fill="#1d4ed8">STEP A · PARSE YAML FRONTMATTER</text>
+  <text class="m" x="438" y="165" font-size="10.8" fill="#1c1917">type · topics · importance</text>
+  <text class="m" x="438" y="183" font-size="10.8" fill="#1c1917">created · description</text>
+  <text class="m" x="450" y="215" font-size="10.2" font-weight="700" fill="#b91c1c">SKIPPED BY INDEXER:</text>
+  <text class="m" x="450" y="235" font-size="10.2" fill="#1c1917">• working/ · audit/</text>
+  <text class="m" x="450" y="254" font-size="10" fill="#1c1917">• folder README.md outside semantic/</text>
+  <text class="m" x="450" y="273" font-size="10.2" fill="#1c1917">• agents/&lt;role&gt;/memory/</text>
+  <text class="s" x="450" y="291" font-size="10" fill="#57534e">• hidden dot-dirs &amp; dotfiles</text>
+  <text class="m" x="772" y="144" font-size="10.2" font-weight="700" fill="#15803d">STEP B · WRITE &lt;!-- generated --&gt;</text>
+  <text class="m" x="784" y="180" font-size="11.8" font-weight="700" fill="#1d4ed8">topics/index.md</text>
+  <text class="m" x="784" y="200" font-size="10.5" fill="#1c1917">## topic -&gt; - [[path/file|Name]]</text>
+  <text class="s" x="784" y="216" font-size="9.8" fill="#57534e">Alphabetical topic directory</text>
+  <text class="m" x="784" y="254" font-size="11.8" font-weight="700" fill="#15803d">MEMORY.md</text>
+  <text class="m" x="1019.8" y="253" font-size="9.8" font-weight="700" text-anchor="middle" fill="#15803d">&lt; 200 lines</text>
+  <text class="s" x="784" y="274" font-size="10.2" fill="#1c1917">Profile · Projects · Facts · Rules</text>
+  <text class="s" x="784" y="292" font-size="10" fill="#57534e">Procedures · Agents · &lt;= 10 Episodes</text>
+  <text class="m" x="424" y="344" font-size="11.5" font-weight="700" fill="#1c1917">3. CONTEXT -&gt; SEARCH &amp; GRAPH BOUNDARY</text>
+  <text class="m" x="438" y="381" font-size="10.2" font-weight="700" fill="#1c1917">PATH A · INSTRUCTION-ONLY PRUNING (LAYER 0-2 + GREP)</text>
+  <text class="s" x="492" y="412" font-size="10.4" font-weight="700" text-anchor="middle" fill="#57534e">Task context</text>
+  <text class="s" x="492" y="429" font-size="9.6" text-anchor="middle" fill="#57534e">intent &amp; terms</text>
+  <text class="m" x="619" y="412" font-size="10.4" font-weight="700" text-anchor="middle" fill="#1d4ed8">Layer 0</text>
+  <text class="m" x="619" y="429" font-size="9.6" text-anchor="middle" fill="#57534e">INDEX+agent.md</text>
+  <text class="s" x="750" y="412" font-size="10.4" font-weight="700" text-anchor="middle" fill="#1d4ed8">Layer 1 trigger</text>
+  <text class="m" x="750" y="429" font-size="9.6" text-anchor="middle" fill="#57534e">rules/00..09</text>
+  <text class="m" x="881" y="412" font-size="10.4" font-weight="700" text-anchor="middle" fill="#15803d">Layer 2</text>
+  <text class="m" x="881" y="429" font-size="9.6" text-anchor="middle" fill="#57534e">MEMORY/topics</text>
+  <text class="m" x="1012" y="412" font-size="10.4" font-weight="700" text-anchor="middle" fill="#1c1917">[[wiki-links]]</text>
+  <text class="s" x="1012" y="429" font-size="9.6" text-anchor="middle" fill="#57534e">follow links</text>
+  <text class="m" x="438" y="486" font-size="10.2" font-weight="700" fill="#15803d">PATH B · vault_search.py (LOCAL HYBRID SEARCH)</text>
+  <text class="m" x="1020.2" y="484" font-size="9.8" font-weight="700" text-anchor="middle" fill="#15803d">localhost only</text>
+  <text class="m" x="448" y="518" font-size="10.5" font-weight="700" fill="#1d4ed8">1. Heading chunks</text>
+  <text class="s" x="448" y="540" font-size="10.5" fill="#1c1917">Split *.md at #/##/###</text>
+  <text class="m" x="448" y="560" font-size="9.8" fill="#57534e">&lt;= 3000c + line #</text>
+  <text class="m" x="666" y="518" font-size="10.5" font-weight="700" fill="#1d4ed8">2. BM25 rank (top 20)</text>
+  <text class="s" x="666" y="540" font-size="10.5" fill="#1c1917">Scores path + chunk</text>
+  <text class="m" x="666" y="560" font-size="9.8" fill="#57534e">-&gt; max(20, k) hits</text>
+  <text class="m" x="884" y="518" font-size="10.5" font-weight="700" fill="#15803d">3. Ollama bge-m3 + RRF</text>
+  <text class="s" x="884" y="540" font-size="10.5" fill="#1c1917">Cosine sim -&gt; RRF</text>
+  <text class="m" x="884" y="560" font-size="9.8" fill="#57534e">1/(60+rank) -&gt; top-k</text>
+  <text class="m" x="438" y="600" font-size="10" fill="#57534e">Note: reranks keyword hits only; misses 0-overlap files (--no-embed skips step 3)</text>
+  <text class="m" x="438" y="646" font-size="10.5" font-weight="700" fill="#b91c1c">NOT INCLUDED IN AI FOUNDATION · GRAPH &amp; SCORING BOUNDARY</text>
+  <text class="m" x="997.8" y="644" font-size="9.8" font-weight="700" text-anchor="middle" fill="#b91c1c">docs/memory-parity.md</text>
+  <text class="s" x="442" y="674" font-size="11" fill="#1c1917">• Full vector index without keywords</text>
+  <text class="s" x="768" y="674" font-size="11" fill="#1c1917">• [[wiki-link]] graph expansion</text>
+  <text class="s" x="442" y="698" font-size="11" fill="#1c1917">• Importance / freshness weights</text>
+  <text class="s" x="768" y="698" font-size="11" fill="#1c1917">• Benchmark</text>
+  </g>
 </svg>
