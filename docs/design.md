@@ -61,9 +61,9 @@ The sources are written in another language and contain personal references, so 
 | `templates/inbox-template.md` | generalize | Same message format; reading order changes (see section 3). | `vault/templates/inbox.md` |
 | `templates/outbox-template.md` | include | Already generic. | `vault/templates/outbox.md` |
 | `templates/primer-template.md` | generalize | Reduced to match the shorter primer. | `vault/templates/primer.md` |
-| `templates/TEMPLATE-kvoottakatko.md` | exclude | Quota-failover variant tied to specific tooling. The handoff format lives in the roles rule. | none |
+| Quota-failover template (excluded source file) | exclude | Quota-failover variant tied to specific tooling. The handoff format lives in the roles rule. | none |
 | `VAULT-SETUP.md` | exclude | A shell-based install guide; the bootstrap protocol in `ai-foundation.md` replaces it. Its index skeletons inform the skeleton files. | none (informs `vault/MEMORY.md`, `vault/topics/index.md`) |
-| `docs/muistigraafi.md` | exclude | Describes a search and code-graph tool, which is a script and infrastructure. | none |
+| Search and code-graph doc (excluded source file) | exclude | Describes a search and code-graph tool, which is a script and infrastructure. | none |
 | `semantic/decisions.md` | exclude | A private decision log. Only general policies are reused (layered rules; state is not history; deterministic first). | none (an empty `vault/semantic/decisions.md` skeleton is new) |
 
 **New files without a single source:** `vault/MEMORY.md`, `vault/working/current.md`,
