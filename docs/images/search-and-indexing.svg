@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-labelledby="title desc">
+  <title id="title">AI Foundation — Context-Based Indexing &amp; Search</title>
+  <desc id="desc">How context-layered vault directories feed frontmatter index generation, Layer 0-2 pruning and local BM25 plus bge-m3 search, and where the graph boundary sits.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 13px; fill: #94a3b8; }
+      .zone-label { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; }
+      .card-head { font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; }
+      .card-title { font-size: 13px; font-weight: 700; }
+      .body { font-size: 11.5px; fill: #cbd5e1; }
+      .muted { font-size: 11px; fill: #94a3b8; }
+      .badge { font-size: 10.5px; font-weight: 600; }
+    </style>
+
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <!-- Outer Dark-Slate Card -->
+  <rect x="2" y="2" width="1116" height="756" rx="18" fill="#0b1220" stroke="#1e293b" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="28" y="42" class="sans title">AI Foundation — Context-Based Indexing &amp; Search</text>
+  <text x="28" y="64" class="sans subtitle">How context-layered directories feed frontmatter indexes, keyword + bge-m3 reranking, and where the graph boundary sits</text>
+
+  <rect x="920" y="26" width="172" height="28" rx="14" fill="#111a2e" stroke="#334155" stroke-width="1" />
+  <text x="1006" y="44" text-anchor="middle" class="mono badge" fill="#cbd5e1">extras/ + Layer 0-2</text>
+
+  <!-- ==================== ZONE 1: LEFT COLUMN — CONTEXT-LAYERED VAULT ==================== -->
+  <rect x="28" y="88" width="348" height="644" rx="12" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="44" y="110" class="sans zone-label" fill="#38bdf8">1. CONTEXT-LAYERED VAULT</text>
+  <text x="360" y="110" text-anchor="end" class="mono muted">&lt;your vault&gt;/</text>
+
+  <!-- 1. rules/ -->
+  <rect x="44" y="124" width="316" height="75" rx="9" fill="#17233b" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.2" />
+  <text x="58" y="146" class="mono card-title" fill="#c4b5fd">rules/</text>
+  <rect x="254" y="132" width="94" height="20" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1" />
+  <text x="301" y="146" text-anchor="middle" class="sans badge" fill="#ddd6fe">Layer 0 / 1</text>
+  <text x="58" y="168" class="mono body" fill="#e2e8f0">INDEX.md, 00..09-*.md</text>
+  <text x="58" y="186" class="sans muted">Layer 0 always · Layer 1 on trigger</text>
+
+  <!-- 2. agents/<role>/agent.md -->
+  <rect x="44" y="210" width="316" height="75" rx="9" fill="#17233b" stroke="#f472b6" stroke-opacity="0.6" stroke-width="1.2" />
+  <text x="58" y="232" class="mono card-title" fill="#f9a8d4">agents/&lt;role&gt;/agent.md</text>
+  <rect x="274" y="218" width="74" height="20" rx="10" fill="#500724" stroke="#f472b6" stroke-opacity="0.6" stroke-width="1" />
+  <text x="311" y="232" text-anchor="middle" class="sans badge" fill="#fbcfe8">Layer 0</text>
+  <text x="58" y="254" class="sans body">Core &amp; optional role definitions</text>
+  <text x="58" y="272" class="sans muted">orchestrator, developer + optional roles</text>
+
+  <!-- 3. working/current.md (Amber, dashed badge not indexed) -->
+  <rect x="44" y="296" width="316" height="75" rx="9" fill="#17233b" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.3" />
+  <text x="58" y="318" class="mono card-title" fill="#fbbf24">working/current.md</text>
+  <rect x="252" y="304" width="96" height="20" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="3 2" />
+  <text x="300" y="318" text-anchor="middle" class="sans badge" fill="#fcd34d">not indexed</text>
+  <text x="58" y="340" class="sans body">Live round state only</text>
+  <text x="58" y="358" class="sans muted">Excluded from index builder</text>
+
+  <!-- 4. semantic/ -->
+  <rect x="44" y="382" width="316" height="75" rx="9" fill="#17233b" stroke="#10b981" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="58" y="404" class="mono card-title" fill="#34d399">semantic/</text>
+  <rect x="264" y="390" width="84" height="20" rx="10" fill="#022c22" stroke="#10b981" stroke-opacity="0.6" stroke-width="1" />
+  <text x="306" y="404" text-anchor="middle" class="sans badge" fill="#6ee7b7">permanent</text>
+  <text x="58" y="426" class="mono body" fill="#e2e8f0">decisions.md, projects/*.md</text>
+  <text x="58" y="444" class="sans muted">Lasting facts &amp; project cards</text>
+
+  <!-- 5. episodic/ -->
+  <rect x="44" y="468" width="316" height="75" rx="9" fill="#17233b" stroke="#3b82f6" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="58" y="490" class="mono card-title" fill="#60a5fa">episodic/</text>
+  <rect x="264" y="476" width="84" height="20" rx="10" fill="#172554" stroke="#3b82f6" stroke-opacity="0.6" stroke-width="1" />
+  <text x="306" y="490" text-anchor="middle" class="sans badge" fill="#93c5fd">by date</text>
+  <text x="58" y="512" class="mono body" fill="#e2e8f0">YYYY-MM-DD-*.md</text>
+  <text x="58" y="530" class="sans muted">Events &amp; compacted summaries</text>
+
+  <!-- 6. procedural/ -->
+  <rect x="44" y="554" width="316" height="75" rx="9" fill="#17233b" stroke="#8b5cf6" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="58" y="576" class="mono card-title" fill="#c4b5fd">procedural/</text>
+  <rect x="264" y="562" width="84" height="20" rx="10" fill="#2e1065" stroke="#8b5cf6" stroke-opacity="0.6" stroke-width="1" />
+  <text x="306" y="576" text-anchor="middle" class="sans badge" fill="#ddd6fe">how-to</text>
+  <text x="58" y="598" class="mono body" fill="#e2e8f0">&lt;verb-object&gt;.md</text>
+  <text x="58" y="616" class="sans muted">How-to checklists</text>
+
+  <!-- 7. topics/index.md & MEMORY.md -->
+  <rect x="44" y="640" width="316" height="75" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.2" />
+  <text x="58" y="662" class="mono" font-size="11.5" font-weight="700" fill="#7dd3fc">topics/index.md &amp; MEMORY.md</text>
+  <rect x="274" y="648" width="74" height="20" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1" />
+  <text x="311" y="662" text-anchor="middle" class="sans badge" fill="#7dd3fc">Layer 2</text>
+  <text x="58" y="684" class="sans body">Generated [[wiki-link]] directories</text>
+  <text x="58" y="702" class="sans muted">On-demand navigation maps</text>
+
+  <!-- ==================== CONNECTORS: VAULT -> INDEXING & SEARCH ==================== -->
+  <!-- Dashed collector bus (x=387) from rules, agents, semantic, episodic, procedural -> Indexing -->
+  <line x1="360" y1="161" x2="387" y2="161" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="360" y1="247" x2="387" y2="247" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="360" y1="419" x2="387" y2="419" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="360" y1="505" x2="387" y2="505" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="360" y1="591" x2="387" y2="591" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="387" y1="161" x2="387" y2="591" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" />
+  <circle cx="387" cy="161" r="2.5" fill="#38bdf8" />
+  <circle cx="387" cy="247" r="2.5" fill="#38bdf8" />
+  <circle cx="387" cy="419" r="2.5" fill="#38bdf8" />
+  <circle cx="387" cy="505" r="2.5" fill="#38bdf8" />
+  <circle cx="387" cy="591" r="2.5" fill="#38bdf8" />
+  <line x1="387" y1="205" x2="411" y2="205" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-sky)" />
+
+  <!-- Solid connector from topics/index.md & MEMORY.md -> Path A (Layer 2) -->
+  <path d="M 360 677 L 400 677 L 400 424 L 411 424" fill="none" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
+
+  <!-- Dashed connector from Vault -> Path B (vault_search.py scans *.md) -->
+  <line x1="376" y1="553" x2="411" y2="553" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-slate)" />
+
+  <!-- ==================== ZONE 2: TOP RIGHT — CONTEXT -> INDEXING ==================== -->
+  <rect x="414" y="88" width="678" height="236" rx="12" fill="#111a2e" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="430" y="110" class="sans zone-label" fill="#c4b5fd">2. CONTEXT → INDEXING (build_indexes.py)</text>
+  <text x="1076" y="110" text-anchor="end" class="mono muted">extras/scripts/build_indexes.py</text>
+
+  <!-- Step A: Parse YAML Frontmatter -->
+  <rect x="430" y="124" width="292" height="184" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2" />
+  <text x="444" y="144" class="sans card-head" fill="#7dd3fc">STEP A · PARSE YAML FRONTMATTER</text>
+  <text x="444" y="164" class="sans card-title" fill="#f8fafc">Read metadata fields</text>
+  <text x="444" y="185" class="mono body" fill="#e2e8f0">type · topics · importance</text>
+  <text x="444" y="203" class="mono body" fill="#e2e8f0">created · description</text>
+
+  <rect x="444" y="218" width="264" height="76" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="4 3" />
+  <text x="455" y="236" class="sans badge" fill="#fcd34d">SKIPPED BY INDEXER</text>
+  <text x="455" y="254" class="mono muted" style="font-size: 9.8px;">working/ · audit/ · agents/&lt;role&gt;/memory/</text>
+  <text x="455" y="271" class="sans muted">Folder <tspan class="mono">README.md</tspan> (outside&#160;<tspan class="mono">semantic/</tspan>)</text>
+  <text x="455" y="286" class="sans muted">Hidden dot-directories &amp; dotfiles</text>
+
+  <!-- Arrow Step A -> Step B -->
+  <line x1="722" y1="216" x2="746" y2="216" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrow-sky)" />
+
+  <!-- Step B: Write Generated Blocks -->
+  <rect x="749" y="124" width="327" height="184" rx="9" fill="#17233b" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.2" />
+  <text x="763" y="144" class="sans card-head" fill="#6ee7b7">STEP B · WRITE GENERATED BLOCKS</text>
+  <text x="763" y="163" class="mono muted">&lt;!-- generated:start / end --&gt;</text>
+
+  <!-- Sub-box: topics/index.md -->
+  <rect x="763" y="175" width="299" height="53" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.1" />
+  <text x="774" y="194" class="mono card-title" fill="#7dd3fc">topics/index.md</text>
+  <text x="774" y="215" class="sans body" font-size="11">Alphabetical <tspan class="mono" fill="#e2e8f0">## topic</tspan> → <tspan class="mono" fill="#e2e8f0">- [[path/file|Name]]</tspan></text>
+
+  <!-- Sub-box: MEMORY.md -->
+  <rect x="763" y="236" width="299" height="60" rx="7" fill="#0f172a" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.1" />
+  <text x="774" y="255" class="mono card-title" fill="#34d399">MEMORY.md</text>
+  <text x="1052" y="254" text-anchor="end" class="mono badge" fill="#6ee7b7">&lt; 200 lines</text>
+  <text x="774" y="273" class="sans muted">User profile · Projects · Facts · Procedures</text>
+  <text x="774" y="288" class="sans muted">Behavior rules · Agents · max 10 Episodes</text>
+
+  <!-- ==================== ZONE 3: BOTTOM RIGHT — SEARCH & GRAPH BOUNDARY ==================== -->
+  <rect x="414" y="340" width="678" height="392" rx="12" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="430" y="362" class="sans zone-label" fill="#38bdf8">3. CONTEXT → SEARCH &amp; GRAPH BOUNDARY</text>
+
+  <!-- PATH A: Instruction-Only Context Pruning -->
+  <rect x="430" y="374" width="646" height="94" rx="9" fill="#17233b" stroke="#64748b" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="444" y="394" class="sans card-head" fill="#e2e8f0">PATH A · INSTRUCTION-ONLY CONTEXT PRUNING (LAYER 0–2 + GREP)</text>
+
+  <!-- Path A pipeline boxes (y=406..454) -->
+  <rect x="444" y="406" width="96" height="48" rx="7" fill="#0f172a" stroke="#475569" stroke-width="1" />
+  <text x="492" y="426" text-anchor="middle" class="sans badge" fill="#f8fafc">Task context</text>
+  <text x="492" y="443" text-anchor="middle" class="sans muted">Intent &amp; terms</text>
+
+  <line x1="540" y1="430" x2="552" y2="430" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-sky)" />
+
+  <rect x="554" y="406" width="118" height="48" rx="7" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1" />
+  <text x="613" y="426" text-anchor="middle" class="sans badge" fill="#c4b5fd">Layer 0</text>
+  <text x="613" y="443" text-anchor="middle" class="mono muted">INDEX + agent.md</text>
+
+  <line x1="672" y1="430" x2="684" y2="430" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-sky)" />
+
+  <rect x="686" y="406" width="114" height="48" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1" />
+  <text x="743" y="426" text-anchor="middle" class="sans badge" fill="#7dd3fc">Layer 1 trigger</text>
+  <text x="743" y="443" text-anchor="middle" class="mono muted">rules/00..09</text>
+
+  <line x1="800" y1="430" x2="812" y2="430" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-sky)" />
+
+  <rect x="814" y="406" width="126" height="48" rx="7" fill="#0f172a" stroke="#10b981" stroke-opacity="0.6" stroke-width="1" />
+  <text x="877" y="426" text-anchor="middle" class="sans badge" fill="#6ee7b7">Layer 2</text>
+  <text x="877" y="443" text-anchor="middle" class="mono muted">MEMORY / topics/</text>
+
+  <line x1="940" y1="430" x2="952" y2="430" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-sky)" />
+
+  <rect x="954" y="406" width="108" height="48" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1" />
+  <text x="1008" y="426" text-anchor="middle" class="sans badge" fill="#f8fafc">Follow links</text>
+  <text x="1008" y="443" text-anchor="middle" class="mono muted">[[wiki-links]]</text>
+
+  <!-- PATH B: Local Hybrid Search -->
+  <rect x="430" y="480" width="646" height="146" rx="9" fill="#17233b" stroke="#10b981" stroke-opacity="0.65" stroke-width="1.3" />
+  <text x="444" y="500" class="sans card-head" fill="#6ee7b7">PATH B · LOCAL HYBRID SEARCH <tspan class="mono" fill="#94a3b8">(extras/search/vault_search.py)</tspan></text>
+  <rect x="964" y="486" width="98" height="20" rx="10" fill="#022c22" stroke="#10b981" stroke-opacity="0.55" stroke-width="1" />
+  <text x="1013" y="500" text-anchor="middle" class="sans badge" fill="#6ee7b7">localhost only</text>
+
+  <!-- Step 1: Heading Chunks -->
+  <rect x="444" y="512" width="194" height="82" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.1" />
+  <text x="456" y="531" class="sans card-head" fill="#7dd3fc">1. HEADING CHUNKS</text>
+  <text x="456" y="552" class="sans body">Split<tspan dx="5" class="mono" fill="#e2e8f0">*.md</tspan><tspan dx="5">at</tspan><tspan dx="5" class="mono" fill="#e2e8f0"># / ## / ###</tspan></text>
+  <text x="456" y="572" class="mono muted">max 3000 chars + line #</text>
+
+  <line x1="638" y1="553" x2="653" y2="553" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
+
+  <!-- Step 2: BM25 Keyword Rank -->
+  <rect x="656" y="512" width="194" height="82" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="1.1" />
+  <text x="668" y="531" class="sans card-head" fill="#60a5fa">2. BM25 KEYWORD RANK</text>
+  <text x="668" y="552" class="sans body">Scores <tspan class="mono" fill="#e2e8f0">path + chunk text</tspan></text>
+  <text x="668" y="572" class="mono muted">→ top max(20, k) hits</text>
+
+  <line x1="850" y1="553" x2="865" y2="553" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
+
+  <!-- Step 3: Optional Ollama bge-m3 Rerank -->
+  <rect x="868" y="512" width="194" height="82" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.1" />
+  <text x="880" y="531" class="sans card-head" fill="#6ee7b7">3. OLLAMA bge-m3 RERANK</text>
+  <text x="880" y="552" class="sans body">Cosine sim → <tspan font-weight="700" fill="#f8fafc">RRF fusion</tspan></text>
+  <text x="880" y="572" class="mono muted">1/(60+rank) → top-k</text>
+
+  <text x="444" y="614" class="sans muted">Note: reranks keyword hits only; misses files sharing zero query words (<tspan class="mono">--no-embed</tspan> skips step 3)</text>
+
+  <!-- DASHED BOUNDARY BOX: NOT INCLUDED IN AI FOUNDATION -->
+  <rect x="430" y="638" width="646" height="80" rx="9" fill="#0f172a" stroke="#f43f5e" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4" />
+  <text x="444" y="658" class="sans card-head" fill="#fda4af">NOT INCLUDED IN AI FOUNDATION · GRAPH &amp; SCORING BOUNDARY</text>
+  <rect x="922" y="644" width="140" height="20" rx="10" fill="#4c0519" stroke="#f43f5e" stroke-opacity="0.6" stroke-width="1" />
+  <text x="992" y="658" text-anchor="middle" class="mono badge" fill="#fda4af">docs/memory-parity.md</text>
+
+  <text x="446" y="681" class="sans body">• Full-vault vector index (without keyword overlap)</text>
+  <text x="776" y="681" class="sans body">• <tspan class="mono" fill="#e2e8f0">[[wiki-link]]</tspan> graph expansion</text>
+  <text x="446" y="702" class="sans body">• Importance &amp; freshness weighting</text>
+  <text x="776" y="702" class="sans body">• Quality benchmark</text>
+</svg>

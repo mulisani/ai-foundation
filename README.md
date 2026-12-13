@@ -55,6 +55,19 @@ graduate from `rules/08-lessons.md` into permanent rules.
 
 ![How AI Foundation memory works](docs/images/memory-principle.svg)
 
+### Indexing and search
+
+For retrieval, `extras/scripts/build_indexes.py` turns YAML frontmatter across
+the context-layered directories into `topics/index.md` and `MEMORY.md` while
+skipping transient state in `working/` and `audit/`. When plain Layer 0–2
+traversal and file search are not enough, `extras/search/vault_search.py`
+combines BM25 keyword ranking with optional local Ollama `bge-m3` reranking,
+leaving full-vault vector indexing, `[[wiki-link]]` graph expansion, and
+importance/freshness weighting outside the template (see
+[docs/memory-parity.md](docs/memory-parity.md)).
+
+![Context-based indexing and search](docs/images/search-and-indexing.svg)
+
 ## Principles
 
 - A claim without evidence is not done.
