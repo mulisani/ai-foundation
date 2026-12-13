@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">AI Foundation — Vault Structure</title>
+  <desc id="desc">Plain-text workspace organized by boot gates, rule layers, roles, five memory layers, and optional extras.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 13px; fill: #94a3b8; }
+      .zone-label { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; }
+      .card-title { font-size: 13.5px; font-weight: 700; }
+      .body { font-size: 11.5px; fill: #cbd5e1; }
+      .muted { font-size: 11px; fill: #94a3b8; }
+      .badge { font-size: 10.5px; font-weight: 600; }
+    </style>
+
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" />
+    </marker>
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#60a5fa" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#14b8a6" />
+    </marker>
+  </defs>
+
+  <!-- Outer Dark-Slate Card -->
+  <rect x="2" y="2" width="1116" height="676" rx="18" fill="#0b1220" stroke="#1e293b" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="28" y="42" class="sans title">AI Foundation — Vault Structure</text>
+  <text x="28" y="64" class="sans subtitle">Plain-text workspace organized by boot gates, rule layers, roles, and memory lifetime</text>
+
+  <rect x="896" y="26" width="196" height="28" rx="14" fill="#111a2e" stroke="#334155" stroke-width="1" />
+  <text x="994" y="44" text-anchor="middle" class="mono badge" fill="#cbd5e1">&lt;your vault&gt;/ · plain text</text>
+
+  <!-- ==================== ZONE 1: LEFT COLUMN — ENTRY & INDEXES ==================== -->
+  <rect x="28" y="88" width="320" height="456" rx="12" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="44" y="112" class="sans zone-label" fill="#38bdf8">1. ENTRY &amp; INDEXES</text>
+
+  <!-- Card: anchors/ -->
+  <rect x="44" y="126" width="288" height="122" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+  <text x="60" y="150" class="mono card-title" fill="#7dd3fc">anchors/</text>
+  <rect x="256" y="135" width="60" height="20" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1" />
+  <text x="286" y="149" text-anchor="middle" class="sans badge" fill="#7dd3fc">BOOT</text>
+  <text x="60" y="175" class="mono body" fill="#e2e8f0">CLAUDE.md · AGENTS.md · GEMINI.md</text>
+  <text x="60" y="198" class="sans body">Runtime pointers loaded at session start</text>
+  <text x="60" y="218" class="sans muted">Directs the agent straight to primer.md</text>
+
+  <!-- Arrow anchors -> primer -->
+  <line x1="188" y1="248" x2="188" y2="265" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
+
+  <!-- Card: primer.md -->
+  <rect x="44" y="268" width="288" height="122" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+  <text x="60" y="292" class="mono card-title" fill="#7dd3fc">primer.md</text>
+  <rect x="220" y="277" width="96" height="20" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1" />
+  <text x="268" y="291" text-anchor="middle" class="sans badge" fill="#7dd3fc">SESSION GATE</text>
+  <text x="60" y="317" class="sans body">Boot gate &amp; vault orientation map</text>
+  <text x="60" y="339" class="sans body">• Check working/HALT before acting</text>
+  <text x="60" y="359" class="sans body">• Verify active role &amp; mutex lock</text>
+
+  <!-- Arrow primer -> MEMORY.md -->
+  <line x1="188" y1="390" x2="188" y2="407" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
+
+  <!-- Card: MEMORY.md & topics/index.md -->
+  <rect x="44" y="410" width="288" height="118" rx="9" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+  <text x="60" y="434" class="mono card-title" fill="#7dd3fc">MEMORY.md &amp; topics/index.md</text>
+  <text x="60" y="459" class="sans body">Master memory &amp; topic indexes</text>
+  <text x="60" y="480" class="sans body">• Wiki-style [[links]] across layers</text>
+  <text x="60" y="501" class="sans muted">• MEMORY.md &lt; 200 lines; topics/ by tag</text>
+
+  <!-- Connector from Zone 1 primer.md to Zone 2 Governance -->
+  <path d="M 332 329 L 356 329 L 356 176 L 366 176" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-violet)" />
+
+  <!-- ==================== ZONE 2: TOP RIGHT — GOVERNANCE, ROLES & SKELETONS ==================== -->
+  <rect x="368" y="88" width="724" height="156" rx="12" fill="#111a2e" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="384" y="112" class="sans zone-label" fill="#c4b5fd">2. GOVERNANCE, ROLES &amp; SKELETONS</text>
+
+  <!-- Card: rules/INDEX.md -->
+  <rect x="384" y="124" width="248" height="106" rx="9" fill="#17233b" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.2" />
+  <text x="398" y="147" class="mono card-title" fill="#c4b5fd">rules/INDEX.md</text>
+  <text x="398" y="168" class="sans body"><tspan font-weight="700" fill="#e2e8f0">Layer 0:</tspan> hard rules (always active)</text>
+  <text x="398" y="187" class="sans body"><tspan font-weight="700" fill="#e2e8f0">Layer 1:</tspan> <tspan class="mono muted">00-safety.md ...</tspan></text>
+  <text x="454" y="206" class="mono muted">09-coding-standards.md</text>
+
+  <!-- Card: agents/<role>/agent.md -->
+  <rect x="644" y="124" width="234" height="106" rx="9" fill="#17233b" stroke="#f472b6" stroke-opacity="0.5" stroke-width="1.2" />
+  <text x="658" y="147" class="mono card-title" fill="#f9a8d4">agents/&lt;role&gt;/agent.md</text>
+  <text x="658" y="169" class="sans body"><tspan font-weight="700" fill="#e2e8f0">Core:</tspan> orchestrator, developer</text>
+  <text x="658" y="189" class="sans body"><tspan font-weight="700" fill="#e2e8f0">Optional:</tspan> operator, watcher,</text>
+  <text x="658" y="209" class="sans body">librarian</text>
+
+  <!-- Card: templates/ -->
+  <rect x="890" y="124" width="186" height="106" rx="9" fill="#17233b" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.2" />
+  <text x="904" y="147" class="mono card-title" fill="#c4b5fd">templates/</text>
+  <text x="904" y="169" class="sans body">Skeletons for new files:</text>
+  <text x="904" y="189" class="sans body">memory, inbox/outbox,</text>
+  <text x="904" y="209" class="sans body">audit YAML, loop tasks</text>
+
+  <!-- ==================== ZONE 3: FIVE MEMORY LAYERS ==================== -->
+  <rect x="368" y="260" width="724" height="284" rx="12" fill="#111a2e" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="384" y="284" class="sans zone-label" fill="#93c5fd">3. FIVE MEMORY LAYERS</text>
+  <text x="1076" y="284" text-anchor="end" class="sans muted">Promotion: working/ → episodic/ → semantic/   ·   All writes → audit/</text>
+
+  <!-- Row 1: working/, episodic/, semantic/ -->
+  <!-- working/ (Amber #f59e0b) -->
+  <rect x="384" y="298" width="214" height="106" rx="9" fill="#17233b" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.3" />
+  <text x="398" y="321" class="mono card-title" fill="#fbbf24">working/</text>
+  <rect x="498" y="306" width="88" height="20" rx="10" fill="#451a03" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1" />
+  <text x="542" y="320" text-anchor="middle" class="sans badge" fill="#fcd34d">current round</text>
+  <text x="398" y="346" class="sans body">current.md, role inboxes</text>
+  <text x="398" y="365" class="sans body">&amp; outboxes, handoffs, loops</text>
+  <text x="398" y="388" class="mono muted">HALT flag · active state</text>
+
+  <!-- Flow arrow working -> episodic -->
+  <line x1="598" y1="351" x2="620" y2="351" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-flow)" />
+
+  <!-- episodic/ (Blue #3b82f6) -->
+  <rect x="623" y="298" width="214" height="106" rx="9" fill="#17233b" stroke="#3b82f6" stroke-opacity="0.7" stroke-width="1.3" />
+  <text x="637" y="321" class="mono card-title" fill="#60a5fa">episodic/</text>
+  <rect x="727" y="306" width="98" height="20" rx="10" fill="#172554" stroke="#3b82f6" stroke-opacity="0.6" stroke-width="1" />
+  <text x="776" y="320" text-anchor="middle" class="sans badge" fill="#93c5fd">7d → 30d → 180d</text>
+  <text x="637" y="346" class="sans body">Events, decisions-in-time,</text>
+  <text x="637" y="365" class="sans body">daily &amp; weekly summaries</text>
+  <text x="637" y="388" class="mono muted">Compacts &amp; distills by age</text>
+
+  <!-- Flow arrow episodic -> semantic -->
+  <line x1="837" y1="351" x2="859" y2="351" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-flow)" />
+
+  <!-- semantic/ (Emerald #10b981) -->
+  <rect x="862" y="298" width="214" height="106" rx="9" fill="#17233b" stroke="#10b981" stroke-opacity="0.7" stroke-width="1.3" />
+  <text x="876" y="321" class="mono card-title" fill="#34d399">semantic/</text>
+  <rect x="986" y="306" width="78" height="20" rx="10" fill="#022c22" stroke="#10b981" stroke-opacity="0.6" stroke-width="1" />
+  <text x="1025" y="320" text-anchor="middle" class="sans badge" fill="#6ee7b7">permanent</text>
+  <text x="876" y="346" class="sans body">Lasting facts, projects/</text>
+  <text x="876" y="365" class="sans body">cards, decisions.md</text>
+  <text x="876" y="388" class="mono muted">decay_after: never</text>
+
+  <!-- Dotted write-audit bus from Row 1 layers -> audit/ -->
+  <line x1="491" y1="404" x2="491" y2="416" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="730" y1="404" x2="730" y2="416" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="969" y1="404" x2="969" y2="416" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="491" y1="416" x2="969" y2="416" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" />
+  <line x1="909" y1="416" x2="909" y2="426" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrow-teal)" />
+
+  <!-- Row 2: procedural/ and audit/ -->
+  <!-- procedural/ (Violet #8b5cf6) -->
+  <rect x="384" y="428" width="330" height="102" rx="9" fill="#17233b" stroke="#8b5cf6" stroke-opacity="0.7" stroke-width="1.3" />
+  <text x="398" y="451" class="mono card-title" fill="#c4b5fd">procedural/</text>
+  <rect x="622" y="436" width="78" height="20" rx="10" fill="#2e1065" stroke="#8b5cf6" stroke-opacity="0.6" stroke-width="1" />
+  <text x="661" y="450" text-anchor="middle" class="sans badge" fill="#ddd6fe">permanent</text>
+  <text x="398" y="476" class="sans body">Repeatable workflows, methods, how-to docs</text>
+  <text x="398" y="497" class="sans muted">Verified checklists and steps for recurring tasks</text>
+
+  <!-- Dotted write-audit arrow from procedural/ -> audit/ -->
+  <line x1="714" y1="479" x2="739" y2="479" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrow-teal)" />
+
+  <!-- audit/ (Teal #14b8a6) -->
+  <rect x="742" y="428" width="334" height="102" rx="9" fill="#17233b" stroke="#14b8a6" stroke-opacity="0.75" stroke-width="1.4" />
+  <text x="756" y="451" class="mono card-title" fill="#2dd4bf">audit/</text>
+  <rect x="974" y="436" width="88" height="20" rx="10" fill="#042f2e" stroke="#14b8a6" stroke-opacity="0.65" stroke-width="1" />
+  <text x="1018" y="450" text-anchor="middle" class="sans badge" fill="#5eead4">append-only</text>
+  <text x="756" y="476" class="mono body" fill="#e2e8f0">YYYY-MM-DD.yaml</text>
+  <text x="756" y="497" class="sans body">Timestamped record of every memory write &amp; takeover</text>
+
+  <!-- ==================== ZONE 4: BOTTOM BANNER — OPTIONAL extras/ ==================== -->
+  <rect x="28" y="560" width="1064" height="96" rx="12" fill="#0f172a" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4" />
+  <text x="44" y="582" class="sans zone-label" fill="#94a3b8">4. OPTIONAL extras/ (OUTSIDE VAULT, OPT-IN)</text>
+  <text x="1076" y="582" text-anchor="end" class="sans muted">Deterministic helpers &amp; hooks · Not required for pure-instruction use</text>
+
+  <!-- 5 inline chips -->
+  <rect x="44" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
+  <text x="56" y="614" class="mono badge" fill="#e2e8f0">scripts/audit_append.py</text>
+  <text x="56" y="632" class="sans muted">Locked YAML + system clock</text>
+
+  <rect x="253" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
+  <text x="265" y="614" class="mono badge" fill="#e2e8f0">scripts/build_indexes.py</text>
+  <text x="265" y="632" class="sans muted">Frontmatter → indexes</text>
+
+  <rect x="462" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
+  <text x="474" y="614" class="mono badge" fill="#e2e8f0">scripts/vault_check.py</text>
+  <text x="474" y="632" class="sans muted">Links + git shrink check</text>
+
+  <rect x="671" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
+  <text x="683" y="614" class="mono badge" fill="#e2e8f0">search/vault_search.py</text>
+  <text x="683" y="632" class="sans muted">BM25 + optional bge-m3</text>
+
+  <rect x="880" y="594" width="196" height="48" rx="8" fill="#17233b" stroke="#475569" stroke-width="1" />
+  <text x="892" y="614" class="mono badge" fill="#e2e8f0">hooks/</text>
+  <text x="892" y="632" class="sans muted">Re-inject Layer 0 + HALT guard</text>
+</svg>

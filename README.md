@@ -39,6 +39,22 @@ plan before you accept it.
 The orchestrator and developer roles are always installed. The operator,
 watcher and librarian roles are optional and run only when you ask.
 
+![AI Foundation vault structure](docs/images/vault-structure.svg)
+
+## How memory works
+
+At session start and after compaction, the agent checks `working/HALT` and role
+locks, then loads context progressively across Layers 0–2 (hard rules and role
+identity first, triggered rule files as needed, and `MEMORY.md` or topic
+indexes on demand). Only facts and decisions with `importance >= 0.5` and no
+secrets are persisted, following a strict three-step order: write the file with
+frontmatter, update the indexes, and append an entry to `audit/`. Over time,
+`episodic/` notes compact into daily/weekly summaries and distill into permanent
+`semantic/` memory unless marked `decay_after: never`, while recurring mistakes
+graduate from `rules/08-lessons.md` into permanent rules.
+
+![How AI Foundation memory works](docs/images/memory-principle.svg)
+
 ## Principles
 
 - A claim without evidence is not done.
@@ -66,7 +82,7 @@ indexes and checks, local search and runtime hooks.
 | `extras/` | optional examples, also embedded |
 | `tools/` | the build script and the setup protocol (`foundation_header.md`) |
 | `tests/` | tests |
-| `docs/` | design decisions and the memory analysis |
+| `docs/` | design decisions, memory analysis and diagrams |
 
 ## Changing the template
 
