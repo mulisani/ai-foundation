@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "V=\"{{VAULT_PATH}}\"; if [ -e \"$V/working/HALT\" ]; then echo 'HALT is set: stop, do no work and make no writes. Tell the user.'; exit 0; fi; echo 'Vault rules and current state (the numbered hard rules apply):'; sed -n '/^## Layer 0/,/^## Layer 1/p' \"$V/rules/INDEX.md\" | sed '$d'; cat \"$V/working/current.md\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -e \"{{VAULT_PATH}}/working/HALT\" ]; then echo 'Blocked: working/HALT exists. Only the user removes it.' >&2; exit 2; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

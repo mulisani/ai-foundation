@@ -1,0 +1,21 @@
+# Copy one entry to the end of audit/<YYYY-MM-DD>.yaml and replace every <field>.
+# Read the clock for `ts`; use the offset of {{TIMEZONE}}.
+- id: <PREFIX>-<ROLE>-<YYYY-MM-DD>-<SHORT>
+  ts: '<YYYY-MM-DDTHH:MM:SS+ZZ:ZZ>'
+  agent: <role>
+  op: <OPERATION TYPE>
+  target:
+    - <file or directory written>
+  reason: >-
+    <why this operation was done>
+  evidence: >-
+    <command and result, measurement or file read>
+  method: >-
+    <how the evidence was obtained>
+  control: >-
+    <gates respected: HALT check, mutation gate, channel gate>
+  notes: >-
+    <open questions and calibration tags>
+  importance: <0.0-1.0>
+  rollback: >-
+    <how to undo it, or say that it cannot be undone>
